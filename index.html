@@ -47,22 +47,32 @@
   @media(min-width:920px){ .wrap{max-width:1060px;padding:22px 28px 0} }
 
   /* ---------- top bar ---------- */
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;position:relative}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;position:relative}
   .icon-btn{
-    width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+    width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;
     background:linear-gradient(180deg,var(--blue-l),var(--blue) 55%,#0d55c4);
-    border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000, inset 0 3px 0 rgba(255,255,255,.45);
+    border:3px solid #000;border-radius:9px;box-shadow:3px 3px 0 #000, inset 0 3px 0 rgba(255,255,255,.45);
     transition:transform .06s, box-shadow .06s;position:relative;
   }
-  .icon-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000, inset 0 3px 0 rgba(255,255,255,.45)}
-  .top-title{font-size:15px;letter-spacing:2px;color:var(--cyan);text-shadow:2px 2px 0 #000;display:flex;align-items:center;gap:10px;white-space:nowrap}
-  .top-title .star{color:var(--cyan);font-size:16px}
-  .top-title .dash{color:#2b5fc4;letter-spacing:-2px}
+  .icon-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000, inset 0 3px 0 rgba(255,255,255,.45)}
+  .top-title{font-size:13px;letter-spacing:1.5px;color:var(--cyan);text-shadow:2px 2px 0 #000;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;flex:1 1 auto;min-width:0}
+  .top-title .star{color:var(--cyan);font-size:14px}
+  .top-title .dash{color:#2b5fc4;letter-spacing:-3px;font-size:11px}
   .moon{color:#cfe8ff;font-size:22px;text-shadow:0 0 12px #7cc4ff}
-  @media(max-width:420px){ .top-title{font-size:12px} .top-title .dash{display:none} }
+  @media(max-width:480px){
+    .topbar{gap:6px}
+    .top-title{font-size:12px;letter-spacing:.5px;gap:6px}
+    .top-title .star{font-size:13px}
+    .top-title .dash{font-size:10px}
+  }
+  @media(max-width:380px){
+    .top-title{font-size:11px;letter-spacing:0;gap:5px}
+    .top-title .star{font-size:12px}
+    .top-title .dash{display:none}
+  }
 
   .menu{
-    position:absolute;top:62px;left:0;z-index:30;min-width:220px;padding:8px;
+    position:absolute;top:54px;left:0;z-index:30;min-width:220px;padding:8px;
     background:var(--panel);border:3px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
     display:none;
   }
@@ -368,9 +378,9 @@
     background-attachment:fixed;
   }
   .theme-btn{
-    width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
-    font-size:27px;line-height:1;color:var(--moonink);text-shadow:0 0 12px var(--moonglow);
-    border:3px solid transparent;border-radius:10px;
+    width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;
+    font-size:23px;line-height:1;color:var(--moonink);text-shadow:0 0 12px var(--moonglow);
+    border:3px solid transparent;border-radius:9px;
     transition:transform .06s, border-color .12s, background-color .12s;
   }
   .theme-btn:hover{border-color:var(--line);background:var(--panel)}
@@ -487,7 +497,7 @@
   <!-- top bar -->
   <header class="topbar">
     <button class="icon-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="4" fill="currentColor"/><rect x="3" y="11" width="20" height="4" fill="currentColor"/><rect x="3" y="17" width="20" height="4" fill="currentColor"/></svg>
+      <svg width="21" height="21" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="4" fill="currentColor"/><rect x="3" y="11" width="20" height="4" fill="currentColor"/><rect x="3" y="17" width="20" height="4" fill="currentColor"/></svg>
     </button>
     <div class="top-title px"><span class="dash">--</span><span class="star">★</span> PLAYER HOME <span class="star">★</span><span class="dash">--</span></div>
     <button class="theme-btn" id="themeBtn" type="button" title="深蓝夜空" aria-label="切换主题，当前深蓝夜空，点按换下一套"><span id="themeIcon" aria-hidden="true">☾</span></button>
@@ -553,10 +563,10 @@
     </div>
     <p class="slogan">一个还在市场摸爬滚打的人。研究 Crypto，折腾 AI，持续学习，持续 Build，持续开源。</p>
 
-    <a class="fans-bar" id="fansBar" href="https://x.com/0xkillcoin" target="_blank" rel="noopener" aria-label="X 账号 @0xkillcoin，16,351 粉丝">
+    <a class="fans-bar" id="fansBar" href="https://x.com/0xkillcoin" target="_blank" rel="noopener" aria-label="X 账号 @0xkillcoin，16,350 粉丝">
       <span class="coin" aria-hidden="true">★</span>
       <span class="fans-main">
-        <span class="fans-num px"><span id="fansCount">16,351</span><small>粉丝</small></span>
+        <span class="fans-num px"><span id="fansCount">16,350</span><small>粉丝</small></span>
         <span class="fans-meta" id="fansMeta">@0xkillcoin · 12月29日更新</span>
       </span>
       <span class="fans-lv">
@@ -750,7 +760,7 @@
   applyTheme(themeIndex(), false);
 
   /* ===== 粉丝数配置：每天更新只改这里一处（count 粉丝数，updated 更新日期） ===== */
-  var FANS = { count: 16351, updated: "2026-12-29" };
+  var FANS = { count: 16350, updated: "2026-12-29" };
 
   var el = document.getElementById("fansCount"), target = FANS.count;
   var lvText = "LV." + Math.max(1, Math.floor(FANS.count / 1000));
