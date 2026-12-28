@@ -557,6 +557,25 @@
   @keyframes lampBreath{0%,100%{opacity:.14}50%{opacity:.34}}
   .sky-star.tw{animation:starTw 3s steps(2,end) infinite}
   @keyframes starTw{0%,100%{opacity:.95}50%{opacity:.25}}
+  /* clouds drift across the whole sky and wrap around, one pixel-block (4 units) at a time;
+     each cloud is drawn at x=0 and --drift-dur/--drift-delay (set per cloud in the
+     skyline script) give it its own speed and starting spot */
+  .sky-cloud{transform:translateX(var(--cloud-home,0px));animation:cloudDrift var(--drift-dur,140s) steps(240) infinite;animation-delay:var(--drift-delay,0s);will-change:transform}
+  @keyframes cloudDrift{from{transform:translateX(-56px)}to{transform:translateX(904px)}}
+  .cloud-bob{animation:cloudBob 8s steps(2,end) infinite}
+  @keyframes cloudBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  /* sun: gentle float, rays breathe in/out, stepped halo pulses */
+  .sky-sun{animation:sunFloat 6.4s ease-in-out infinite}
+  @keyframes sunFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  .sun-rays{transform-origin:700px 34px;animation:sunRays 5.6s steps(4,end) infinite}
+  @keyframes sunRays{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.1);opacity:1}}
+  .sun-halo{transform-origin:700px 34px;opacity:.14;animation:sunHalo 5.6s ease-in-out infinite}
+  @keyframes sunHalo{0%,100%{transform:scale(1.16);opacity:.1}50%{transform:scale(1.34);opacity:.2}}
+  /* moon: gentle float with a breathing halo */
+  .sky-moon{animation:moonFloat 7.2s ease-in-out infinite}
+  @keyframes moonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .moon-halo{transform-origin:694px 34px;opacity:.12;animation:moonHalo 5.2s ease-in-out infinite}
+  @keyframes moonHalo{0%,100%{transform:scale(1);opacity:.09}50%{transform:scale(1.12);opacity:.18}}
   .sky-sun,.sky-cloud{display:none}
   /* bright themes: sun + clouds instead of moon + stars, windows mostly off */
   html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .sky-sun,
@@ -569,7 +588,8 @@
   html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .lamp-core{animation:none;opacity:.12}
   html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .beacon-glow{animation:none;opacity:.15}
   @media (prefers-reduced-motion: reduce){
-    .avatar,.av-eyes,.av-spark,.online i,.win,.lamp-glow,.beacon-glow,.sky-star.tw{animation:none !important}
+    .avatar,.av-eyes,.av-spark,.online i,.win,.lamp-glow,.beacon-glow,.sky-star.tw,
+    .sky-cloud,.cloud-bob,.sky-sun,.sun-rays,.sun-halo,.sky-moon,.moon-halo{animation:none !important}
   }
   /* work titles stay on one line on phones */
   @media(max-width:480px){
@@ -653,10 +673,10 @@
     </div>
     <p class="slogan">一个还在市场摸爬滚打的人。研究 Crypto，折腾 AI，持续学习，持续 Build，持续开源。</p>
 
-    <a class="fans-bar" id="fansBar" href="https://x.com/0xkillcoin" target="_blank" rel="noopener" aria-label="X 账号 @0xkillcoin，16,353 粉丝">
+    <a class="fans-bar" id="fansBar" href="https://x.com/0xkillcoin" target="_blank" rel="noopener" aria-label="X 账号 @0xkillcoin，16,358 粉丝">
       <span class="coin" aria-hidden="true">★</span>
       <span class="fans-main">
-        <span class="fans-num px"><span id="fansCount">16,353</span><small>粉丝</small></span>
+        <span class="fans-num px"><span id="fansCount">16,358</span><small>粉丝</small></span>
         <span class="fans-meta" id="fansMeta">@0xkillcoin · 12月29日更新</span>
       </span>
       <span class="fans-lv">
@@ -874,7 +894,7 @@
   applyTheme(themeIndex(), false);
 
   /* ===== 粉丝数配置：每天更新只改这里一处（count 粉丝数，updated 更新日期） ===== */
-  var FANS = { count: 16353, updated: "2026-12-29" };
+  var FANS = { count: 16358, updated: "2026-12-29" };
 
   var el = document.getElementById("fansCount"), target = FANS.count;
   var lvText = "LV." + Math.max(1, Math.floor(FANS.count / 1000));
@@ -1098,6 +1118,10 @@
     var g = document.createElementNS(NS,"g");
     g.setAttribute("class",cls); svg.appendChild(g); return g;
   }
+  function subGroup(parent, cls){
+    var g = document.createElementNS(NS,"g");
+    g.setAttribute("class",cls); parent.appendChild(g); return g;
+  }
   /* some windows switch on/off on their own slow rhythm, the rest stay lit */
   function tagWindow(r){
     if (!reduce && rnd() < .55){
@@ -1122,32 +1146,53 @@
       star.style.animationDelay = (-rnd() * 4).toFixed(1) + "s";
     }
   }
-  /* crescent moon (pixel blocks) */
+  /* crescent moon (pixel blocks) with a stepped halo behind it; the group floats (CSS) */
   var gMoon = group("sky-moon");
+  var gMoonHalo = subGroup(gMoon, "moon-halo");
+  [20,28,36,40,40,40,40,36,28,20].forEach(function(w, r){
+    rect(694 - w/2, 14 + r*4, w, 4, "var(--citymoon)", null, gMoonHalo);
+  });
   var moonRows = {0:[3,4,5],1:[1,2,3,4],2:[0,1,2,3],3:[0,1,2],4:[0,1,2],5:[0,1,2],6:[0,1,2],7:[0,1,2,3],8:[1,2,3,4],9:[3,4,5]};
   Object.keys(moonRows).forEach(function(r){
     moonRows[r].forEach(function(c){ rect(682 + c*4, 14 + (+r)*4, 4, 4, "var(--citymoon)", null, gMoon); });
   });
-  rect(724, 30, 4, 4, "var(--skystar2)", null, null, "sky-star");
-  rect(716, 22, 3, 3, "var(--skystar)", null, null, "sky-star");
+  var moonSparkA = rect(724, 30, 4, 4, "var(--skystar2)", null, null, "sky-star tw");
+  moonSparkA.style.animationDuration = "2.6s";
+  var moonSparkB = rect(716, 22, 3, 3, "var(--skystar)", null, null, "sky-star tw");
+  moonSparkB.style.animationDuration = "3.4s"; moonSparkB.style.animationDelay = "-1.3s";
 
-  /* bright themes swap the moon for a pixel sun and stars for clouds */
+  /* bright themes swap the moon for a pixel sun and stars for clouds;
+     the sun group floats, its rays breathe and its halo pulses (CSS) */
   var gSun = group("sky-sun");
+  var sunRows = [[-16,12],[-12,24],[-8,32],[-4,36],[0,36],[4,36],[8,32],[12,24],[16,12]];
+  var gSunHalo = subGroup(gSun, "sun-halo");
+  sunRows.forEach(function(row){
+    rect(700 - row[1]/2, 32 + row[0], row[1], 4, "var(--sun)", null, gSunHalo);
+  });
+  var gSunRays = subGroup(gSun, "sun-rays");
   [[698,4,4,10],[698,54,4,10],[670,32,10,4],[720,32,10,4],
    [678,12,6,6],[716,12,6,6],[678,50,6,6],[716,50,6,6]].forEach(function(ray){
-    rect(ray[0], ray[1], ray[2], ray[3], "var(--sun-ray)", null, gSun);
+    rect(ray[0], ray[1], ray[2], ray[3], "var(--sun-ray)", null, gSunRays);
   });
-  [[-16,12],[-12,24],[-8,32],[-4,36],[0,36],[4,36],[8,32],[12,24],[16,12]].forEach(function(row){
+  sunRows.forEach(function(row){
     rect(700 - row[1]/2, 32 + row[0], row[1], 4, "var(--sun)", null, gSun);
   });
-  function cloud(cx, cy, op){
+  /* each cloud drifts the full 960-unit sky at its own speed and wraps from the
+     right edge back to the left; the negative delay starts it at its home spot */
+  function cloud(cx, cy, op, dur, bobDur){
     var g = group("sky-cloud");
-    rect(cx, cy + 8, 52, 10, "var(--cloud)", op, g);
-    rect(cx + 8, cy, 22, 10, "var(--cloud)", op, g);
-    rect(cx + 28, cy + 3, 18, 8, "var(--cloud)", op, g);
+    g.style.setProperty("--cloud-home", cx + "px");
+    g.style.setProperty("--drift-dur", dur + "s");
+    g.style.setProperty("--drift-delay", (-(cx + 56) / 960 * dur).toFixed(1) + "s");
+    var bob = subGroup(g, "cloud-bob");
+    bob.style.animationDuration = bobDur + "s";
+    bob.style.animationDelay = (-cx % 7) + "s";
+    rect(0, cy + 8, 52, 10, "var(--cloud)", op, bob);
+    rect(8, cy, 22, 10, "var(--cloud)", op, bob);
+    rect(28, cy + 3, 18, 8, "var(--cloud)", op, bob);
   }
-  cloud(96, 24, .92); cloud(286, 14, .8); cloud(430, 10, .65);
-  cloud(548, 28, .88); cloud(796, 18, .92);
+  cloud(96, 24, .92, 120, 7.5); cloud(286, 14, .8, 165, 9.5); cloud(430, 10, .65, 195, 11);
+  cloud(548, 28, .88, 140, 8.5); cloud(796, 18, .92, 105, 6.5);
 
   /* back buildings */
   var x = -10;
