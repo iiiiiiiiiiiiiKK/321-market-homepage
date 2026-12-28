@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="night">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<script>try{var __t=localStorage.getItem("321-theme");var __ok=["night","day","gameboy","blackgold","deepsea","snow","forest"];if(__ok.indexOf(__t)>-1){document.documentElement.setAttribute("data-theme",__t);document.querySelector('meta[name="color-scheme"]').setAttribute("content",(__t==="day"||__t==="gameboy"||__t==="snow")?"light":"dark");}}catch(e){}</script>
 <link rel="icon" href="data:," />
 <title>oAdam新新 · 321.market</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +55,6 @@
     transition:transform .06s, box-shadow .06s;position:relative;
   }
   .icon-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000, inset 0 3px 0 rgba(255,255,255,.45)}
-  .icon-btn .dot{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:var(--orange);border:3px solid #000}
   .top-title{font-size:15px;letter-spacing:2px;color:var(--cyan);text-shadow:2px 2px 0 #000;display:flex;align-items:center;gap:10px;white-space:nowrap}
   .top-title .star{color:var(--cyan);font-size:16px}
   .top-title .dash{color:#2b5fc4;letter-spacing:-2px}
@@ -340,6 +340,145 @@
     .coin,.online i{animation:none}
     *{transition:none !important}
   }
+
+  /* ---------- themes: click the moon/sun button to cycle ---------- */
+  html[data-theme="night"]{ --bg:#030b30; --bga:#02072a; --bgc:#05164f; --stara:#ffffff; --starb:#bfe3ff; --starc:#ffe98a; --panel:#071b57; --panel2:#0a2470; --heroa:#0a2470; --herob:#061650; --heroinset:#04103f; --heroglint:rgba(120,190,255,.5); --carda:#081e5e; --cardb:#051442; --cardglint:rgba(120,190,255,.3); --line:#1f6bff; --lined:#0a2f7d; --ink:#eaf2ff; --muted:#9db9ee; --blue:#1677ff; --bluel:#4da3ff; --blued:#0d55c4; --bluedd:#062a66; --orange:#ff6a00; --orangel:#ffa02e; --oranged:#d64f00; --orangedd:#7a2c00; --green:#3ed63e; --greenl:#6df06d; --greend:#1d9e2b; --gold:#ffd21f; --goldl:#ffe98a; --accent:#37d5ff; --dash:#2b5fc4; --dot:#ff6a00; --btna-ink:#ffffff; --btnb-ink:#ffffff; --go-ink:#ffffff; --titleshadow:#000000; --hardshadow:#000000; --nameshadow:#0d55c4; --rolebg:#04103f; --roleborder:#123a8f; --roleink:#cfe4ff; --sloganink:#bcd6ff; --onlinebg:#03102e; --fansbg:#04103f; --fansborder:#123a8f; --fansglint:rgba(120,190,255,.25); --fansink:#ffd21f; --fanslvbg:#071b57; --accent2:#ffa02e; --coina:#fff3a6; --coinb:#ffd21f; --coinc:#e09a00; --coinborder:#8a5a00; --coinink:#8a5a00; --todayglint:rgba(255,233,138,.35); --skyb:#04124a; --footink:#5f7fc4; --footpx:#7d9bdb; --nava:#071b57; --navb:#04103f; --navink:#8fb0e8; --toastbg:#04103f; --moonink:#cfe8ff; --moonglow:#7cc4ff; --cityback:#0a1f5c; --citytower:#0d2a73; --cityfront:#04103f; --wina:#ffd76a; --winb:#9fd8ff; --winc:#ffb84d; --treea:#0d5c2e; --treeb:#12803c; --treec:#17a34a; --ground:#083d20; --lamp:#ffca3d; --lampcore:#fff3c4; --beacon:#37d5ff; --skystar:#cfe8ff; --skystar2:#ffe98a; --citymoon:#dff2ff; --lamppole:#0a1430; --accred:#ff3b4e; --accblue:#1677ff; --accgreen:#3ed63e; --accorange:#ff6a00; --acccyan:#12b5e5; --accgold:#f5b800; --accteal:#0db894; }
+  html[data-theme="day"]{ --bg:#dff3ff; --bga:#bfe7ff; --bgc:#eaf8ff; --stara:#ffffff; --starb:#a8d8f8; --starc:#ffd76a; --panel:#ffffff; --panel2:#e8f5ff; --heroa:#ffffff; --herob:#eef8ff; --heroinset:#d6ecff; --heroglint:rgba(30,140,255,.25); --carda:#ffffff; --cardb:#f2faff; --cardglint:rgba(30,140,255,.18); --line:#1e8cff; --lined:#7cc0f5; --ink:#0b2a4a; --muted:#4a6f92; --blue:#1e8cff; --bluel:#5cb0ff; --blued:#0f6fd6; --bluedd:#0a4f9c; --orange:#ff8a1e; --orangel:#ffab4d; --oranged:#e56f00; --orangedd:#9c4a00; --green:#0e7a45; --greenl:#35c47c; --greend:#0a5c33; --gold:#e07b00; --goldl:#f5a623; --accent:#0b6fd6; --dash:#8fc7f2; --dot:#ff6a00; --btna-ink:#ffffff; --btnb-ink:#5c2e00; --go-ink:#ffffff; --titleshadow:rgba(11,42,74,.25); --hardshadow:rgba(11,42,74,.35); --nameshadow:#a8d8f8; --rolebg:#e8f5ff; --roleborder:#bcdffb; --roleink:#0b4a7a; --sloganink:#2c587e; --onlinebg:#e6f8ee; --fansbg:#fff4e0; --fansborder:#f2c98a; --fansglint:rgba(255,170,60,.35); --fansink:#e07b00; --fanslvbg:#ffffff; --accent2:#e56f00; --coina:#fff3a6; --coinb:#ffd21f; --coinc:#e09a00; --coinborder:#8a5a00; --coinink:#8a5a00; --todayglint:rgba(255,190,80,.4); --skyb:#bfe7ff; --footink:#5b82a6; --footpx:#0b6fd6; --nava:#ffffff; --navb:#e3f2ff; --navink:#4a6f92; --toastbg:#ffffff; --moonink:#f5a623; --moonglow:#ffd76a; --cityback:#8fc7f2; --citytower:#5cb0ff; --cityfront:#2f7fc4; --wina:#fff3c4; --winb:#ffffff; --winc:#ffe9a8; --treea:#2e9e5b; --treeb:#35b56a; --treec:#57cc7f; --ground:#1d7a45; --lamp:#ffd76a; --lampcore:#fff8dc; --beacon:#ff8a1e; --skystar:#ffffff; --skystar2:#ffd76a; --citymoon:#ffd21f; --lamppole:#33526e; --accred:#ff4d5e; --accblue:#1e8cff; --accgreen:#1d9e63; --accorange:#e56f00; --acccyan:#12a5c9; --accgold:#d9a400; --accteal:#0d9e84; }
+  html[data-theme="gameboy"]{ --bg:#9bbc0f; --bga:#8bac0f; --bgc:#a8c81a; --stara:#306230; --starb:#7a9a0c; --starc:#e0f8d0; --panel:#e0f8d0; --panel2:#cfe8a8; --heroa:#e0f8d0; --herob:#d2edb4; --heroinset:#b5d977; --heroglint:rgba(48,98,48,.35); --carda:#e0f8d0; --cardb:#d8f0bc; --cardglint:rgba(48,98,48,.3); --line:#306230; --lined:#306230; --ink:#0f380f; --muted:#306230; --blue:#306230; --bluel:#4a7d4a; --blued:#1e4a1e; --bluedd:#0f380f; --orange:#0f380f; --orangel:#306230; --oranged:#0a2a0a; --orangedd:#051a05; --green:#306230; --greenl:#4a7d4a; --greend:#0f380f; --gold:#0f380f; --goldl:#306230; --accent:#0f380f; --dash:#306230; --dot:#0f380f; --btna-ink:#e0f8d0; --btnb-ink:#e0f8d0; --go-ink:#e0f8d0; --titleshadow:#8bac0f; --hardshadow:#8bac0f; --nameshadow:#8bac0f; --rolebg:#cfe8a8; --roleborder:#306230; --roleink:#0f380f; --sloganink:#1e4a1e; --onlinebg:#e0f8d0; --fansbg:#cfe8a8; --fansborder:#306230; --fansglint:rgba(48,98,48,.3); --fansink:#0f380f; --fanslvbg:#e0f8d0; --accent2:#0f380f; --coina:#e0f8d0; --coinb:#8bac0f; --coinc:#306230; --coinborder:#0f380f; --coinink:#0f380f; --todayglint:rgba(48,98,48,.35); --skyb:#8bac0f; --footink:#306230; --footpx:#0f380f; --nava:#e0f8d0; --navb:#cfe8a8; --navink:#306230; --toastbg:#e0f8d0; --moonink:#0f380f; --moonglow:#e0f8d0; --cityback:#306230; --citytower:#1e4a1e; --cityfront:#0f380f; --wina:#e0f8d0; --winb:#9bbc0f; --winc:#e0f8d0; --treea:#306230; --treeb:#1e4a1e; --treec:#4a7d4a; --ground:#0f380f; --lamp:#e0f8d0; --lampcore:#f4ffe0; --beacon:#e0f8d0; --skystar:#306230; --skystar2:#0f380f; --citymoon:#e0f8d0; --lamppole:#0f380f; --accred:#306230; --accblue:#1e4a1e; --accgreen:#4a7d4a; --accorange:#0f380f; --acccyan:#2e5c2e; --accgold:#5a7d1e; --accteal:#245224; }
+  html[data-theme="blackgold"]{ --bg:#0d0d0f; --bga:#000000; --bgc:#16161a; --stara:#f5e9c9; --starb:#8a7a4a; --starc:#f0b90b; --panel:#1c1c20; --panel2:#26262c; --heroa:#1e1e22; --herob:#141416; --heroinset:#000000; --heroglint:rgba(240,185,11,.35); --carda:#1c1c20; --cardb:#131315; --cardglint:rgba(240,185,11,.22); --line:#f0b90b; --lined:#6b5510; --ink:#f5e9c9; --muted:#b8a87e; --blue:#f0b90b; --bluel:#ffd24d; --blued:#c99400; --bluedd:#7a5c00; --orange:#333338; --orangel:#44444a; --oranged:#1c1c20; --orangedd:#000000; --green:#f0b90b; --greenl:#ffd24d; --greend:#c99400; --gold:#f0b90b; --goldl:#ffd24d; --accent:#f0b90b; --dash:#6b5510; --dot:#f0b90b; --btna-ink:#1a1400; --btnb-ink:#f0b90b; --go-ink:#1a1400; --titleshadow:#000000; --hardshadow:#000000; --nameshadow:#6b5510; --rolebg:#000000; --roleborder:#6b5510; --roleink:#f5e9c9; --sloganink:#d8c9a0; --onlinebg:#000000; --fansbg:#000000; --fansborder:#6b5510; --fansglint:rgba(240,185,11,.25); --fansink:#f0b90b; --fanslvbg:#1c1c20; --accent2:#f0b90b; --coina:#fff3a6; --coinb:#f0b90b; --coinc:#c99400; --coinborder:#7a5c00; --coinink:#7a5c00; --todayglint:rgba(240,185,11,.3); --skyb:#16161a; --footink:#8a7a5c; --footpx:#f0b90b; --nava:#1c1c20; --navb:#0d0d0f; --navink:#b8a87e; --toastbg:#1c1c20; --moonink:#f0b90b; --moonglow:#f0b90b; --cityback:#26262c; --citytower:#333338; --cityfront:#000000; --wina:#ffd24d; --winb:#f0b90b; --winc:#ffe9a8; --treea:#1c1c20; --treeb:#26262c; --treec:#6b5510; --ground:#000000; --lamp:#ffd24d; --lampcore:#fff3c4; --beacon:#f0b90b; --skystar:#f5e9c9; --skystar2:#f0b90b; --citymoon:#f5e9c9; --lamppole:#000000; --accred:#8a6a10; --accblue:#a87c0a; --accgreen:#6b5510; --accorange:#333338; --acccyan:#9c7c14; --accgold:#c99400; --accteal:#54450e; }
+  html[data-theme="deepsea"]{ --bg:#03272e; --bga:#021a1f; --bgc:#04333c; --stara:#d9fff4; --starb:#7bf1d3; --starc:#ffd23f; --panel:#06414a; --panel2:#08505c; --heroa:#06414a; --herob:#04333c; --heroinset:#021f26; --heroglint:rgba(123,241,211,.4); --carda:#06414a; --cardb:#04333c; --cardglint:rgba(123,241,211,.28); --line:#00a896; --lined:#065a52; --ink:#d9fff4; --muted:#93cfc2; --blue:#00806f; --bluel:#00b39c; --blued:#00594c; --bluedd:#00403a; --orange:#ffd23f; --orangel:#ffe873; --oranged:#e0b400; --orangedd:#8a6d00; --green:#00c9a7; --greenl:#7bf1d3; --greend:#00967e; --gold:#ffd23f; --goldl:#ffe873; --accent:#7bf1d3; --dash:#0a6b60; --dot:#ffd23f; --btna-ink:#ffffff; --btnb-ink:#4a3800; --go-ink:#03272e; --titleshadow:#021a1f; --hardshadow:#021a1f; --nameshadow:#00594c; --rolebg:#021f26; --roleborder:#065a52; --roleink:#c9f5e9; --sloganink:#b5e8da; --onlinebg:#021f26; --fansbg:#021f26; --fansborder:#065a52; --fansglint:rgba(123,241,211,.25); --fansink:#ffd23f; --fanslvbg:#06414a; --accent2:#ffd23f; --coina:#fff3a6; --coinb:#ffd23f; --coinc:#e0a800; --coinborder:#8a6d00; --coinink:#8a6d00; --todayglint:rgba(255,210,63,.3); --skyb:#04333c; --footink:#5f9c90; --footpx:#7bf1d3; --nava:#06414a; --navb:#021f26; --navink:#93cfc2; --toastbg:#06414a; --moonink:#7bf1d3; --moonglow:#00a896; --cityback:#06414a; --citytower:#08505c; --cityfront:#021f26; --wina:#ffd23f; --winb:#7bf1d3; --winc:#ffe873; --treea:#065a52; --treeb:#007a6c; --treec:#00a896; --ground:#04333c; --lamp:#ffd23f; --lampcore:#fff3c4; --beacon:#7bf1d3; --skystar:#d9fff4; --skystar2:#7bf1d3; --citymoon:#d9fff4; --lamppole:#021a1f; --accred:#c94f42; --accblue:#00806f; --accgreen:#00a896; --accorange:#b8860b; --acccyan:#0e93a8; --accgold:#a87c0a; --accteal:#0d9e84; }
+  html[data-theme="snow"]{ --bg:#eef6fb; --bga:#dceef8; --bgc:#f7fcff; --stara:#ffffff; --starb:#bcdffb; --starc:#ffd76a; --panel:#ffffff; --panel2:#e8f3fb; --heroa:#ffffff; --herob:#f0f8fd; --heroinset:#dceef8; --heroglint:rgba(47,128,237,.25); --carda:#ffffff; --cardb:#f4fafd; --cardglint:rgba(47,128,237,.16); --line:#2f80ed; --lined:#a8cdf5; --ink:#123a5c; --muted:#557b9c; --blue:#2f80ed; --bluel:#56a8f5; --blued:#1b62c4; --bluedd:#12457f; --orange:#56ccf2; --orangel:#8fdcf7; --oranged:#2fa8d8; --orangedd:#1b6a8f; --green:#0e7a45; --greenl:#35c47c; --greend:#0a5c33; --gold:#2f80ed; --goldl:#56ccf2; --accent:#1b6ac9; --dash:#a8cdf5; --dot:#ff8a1e; --btna-ink:#ffffff; --btnb-ink:#07304d; --go-ink:#ffffff; --titleshadow:rgba(18,58,92,.25); --hardshadow:rgba(18,58,92,.3); --nameshadow:#bcdffb; --rolebg:#e8f3fb; --roleborder:#c4def5; --roleink:#1b4a73; --sloganink:#33597d; --onlinebg:#e6f8ee; --fansbg:#ffffff; --fansborder:#c4def5; --fansglint:rgba(47,128,237,.2); --fansink:#1b62c4; --fanslvbg:#eef6fb; --accent2:#2fa8d8; --coina:#ffffff; --coinb:#bfe3ff; --coinc:#56ccf2; --coinborder:#2f80ed; --coinink:#1b62c4; --todayglint:rgba(86,204,242,.35); --skyb:#dceef8; --footink:#6d90ad; --footpx:#1b6ac9; --nava:#ffffff; --navb:#e3f0fa; --navink:#557b9c; --toastbg:#ffffff; --moonink:#2f80ed; --moonglow:#56ccf2; --cityback:#a8cdf5; --citytower:#56a8f5; --cityfront:#2f7fc4; --wina:#fff3c4; --winb:#ffffff; --winc:#ffe9a8; --treea:#2e6b5e; --treeb:#35806e; --treec:#4a9e86; --ground:#e8f3fb; --lamp:#ffd76a; --lampcore:#fff8dc; --beacon:#2f80ed; --skystar:#ffffff; --skystar2:#bcdffb; --citymoon:#56ccf2; --lamppole:#33526e; --accred:#e04a5e; --accblue:#2f80ed; --accgreen:#1d9e63; --accorange:#2fa8d8; --acccyan:#12a5c9; --accgold:#d9a400; --accteal:#0d9e84; }
+  html[data-theme="forest"]{ --bg:#0c1f16; --bga:#07150e; --bgc:#10291c; --stara:#e6f4d7; --starb:#b7e4a8; --starc:#e9c46a; --panel:#14301f; --panel2:#1a3d28; --heroa:#14301f; --herob:#0f2819; --heroinset:#07150e; --heroglint:rgba(183,228,168,.35); --carda:#14301f; --cardb:#0f2819; --cardglint:rgba(183,228,168,.22); --line:#2e7d4f; --lined:#1d5233; --ink:#e6f4d7; --muted:#a8c9a0; --blue:#2e7d4f; --bluel:#45a068; --blued:#1f5c39; --bluedd:#123d25; --orange:#e9c46a; --orangel:#f4d98c; --oranged:#c9a23f; --orangedd:#7a5f1a; --green:#45a068; --greenl:#6fc48c; --greend:#2e7d4f; --gold:#e9c46a; --goldl:#f4d98c; --accent:#b7e4a8; --dash:#2e5c3f; --dot:#e9c46a; --btna-ink:#ffffff; --btnb-ink:#4a3800; --go-ink:#0c1f16; --titleshadow:#07150e; --hardshadow:#07150e; --nameshadow:#1d5233; --rolebg:#07150e; --roleborder:#1d5233; --roleink:#d7ecc9; --sloganink:#c4e0b4; --onlinebg:#07150e; --fansbg:#07150e; --fansborder:#1d5233; --fansglint:rgba(183,228,168,.22); --fansink:#e9c46a; --fanslvbg:#14301f; --accent2:#e9c46a; --coina:#fff3a6; --coinb:#e9c46a; --coinc:#c9a23f; --coinborder:#7a5f1a; --coinink:#7a5f1a; --todayglint:rgba(233,196,106,.3); --skyb:#10291c; --footink:#6d9478; --footpx:#b7e4a8; --nava:#14301f; --navb:#07150e; --navink:#a8c9a0; --toastbg:#14301f; --moonink:#b7e4a8; --moonglow:#2e7d4f; --cityback:#14301f; --citytower:#1a3d28; --cityfront:#07150e; --wina:#e9c46a; --winb:#b7e4a8; --winc:#f4d98c; --treea:#1d5233; --treeb:#2e7d4f; --treec:#45a068; --ground:#0f2819; --lamp:#e9c46a; --lampcore:#fff3c4; --beacon:#b7e4a8; --skystar:#e6f4d7; --skystar2:#b7e4a8; --citymoon:#e6f4d7; --lamppole:#07150e; --accred:#a85b3f; --accblue:#2e7d4f; --accgreen:#45a068; --accorange:#b8860b; --acccyan:#2e8c7a; --accgold:#a87c0a; --accteal:#2e8c6b; }
+
+  body{
+    color:var(--ink);background-color:var(--bg);
+    background:
+      radial-gradient(2px 2px at 12% 8%, var(--stara) 50%, transparent 51%),
+      radial-gradient(2px 2px at 84% 14%, var(--starb) 50%, transparent 51%),
+      radial-gradient(3px 3px at 66% 4%, var(--stara) 50%, transparent 51%),
+      radial-gradient(2px 2px at 30% 22%, var(--starb) 50%, transparent 51%),
+      radial-gradient(2px 2px at 94% 34%, var(--stara) 50%, transparent 51%),
+      radial-gradient(2px 2px at 5% 42%, var(--starb) 50%, transparent 51%),
+      radial-gradient(3px 3px at 46% 12%, var(--starc) 50%, transparent 51%),
+      radial-gradient(2px 2px at 76% 52%, var(--stara) 50%, transparent 51%),
+      radial-gradient(2px 2px at 18% 64%, var(--starb) 50%, transparent 51%),
+      radial-gradient(2px 2px at 90% 74%, var(--stara) 50%, transparent 51%),
+      radial-gradient(2px 2px at 38% 84%, var(--starb) 50%, transparent 51%),
+      linear-gradient(180deg,var(--bga) 0%, var(--bg) 30%, var(--bgc) 78%, var(--bg) 100%);
+    background-attachment:fixed;
+  }
+  .theme-btn{
+    width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+    font-size:27px;line-height:1;color:var(--moonink);text-shadow:0 0 12px var(--moonglow);
+    border:3px solid transparent;border-radius:10px;
+    transition:transform .06s, border-color .12s, background-color .12s;
+  }
+  .theme-btn:hover{border-color:var(--line);background:var(--panel)}
+  .theme-btn:active{transform:translate(2px,2px);border-color:var(--line);background:var(--panel)}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .top-title{color:var(--accent);text-shadow:2px 2px 0 var(--titleshadow)}
+  .top-title .star{color:var(--accent)}
+  .top-title .dash{color:var(--dash)}
+  .icon-btn{background:linear-gradient(180deg,var(--bluel),var(--blue) 55%,var(--blued));color:var(--btna-ink)}
+  .menu{background:var(--panel);border-color:var(--line);color:var(--ink)}
+  .menu a:active,.menu a:hover{background:var(--panel2)}
+  .hero{background:linear-gradient(180deg,var(--heroa),var(--herob) 70%);border-color:var(--line);
+    box-shadow:var(--shadow), inset 0 0 0 3px var(--heroinset), inset 0 3px 0 var(--heroglint)}
+  .hero::before{color:var(--gold)} .hero::after{color:var(--goldl)}
+  .online{background:var(--onlinebg);color:var(--green)}
+  .online i{background:var(--green);box-shadow:0 0 8px var(--green)}
+  .lv-badge{background:linear-gradient(180deg,var(--orangel),var(--orange));color:var(--btnb-ink)}
+  .name{text-shadow:2px 2px 0 var(--nameshadow), 4px 4px 0 var(--hardshadow)}
+  .role{background:var(--rolebg);border-color:var(--roleborder);color:var(--roleink)}
+  .role .dia{color:var(--accent)}
+  .slogan{color:var(--sloganink)} .slogan .heart{color:var(--accent)}
+  .fans-bar{background:var(--fansbg);border-color:var(--fansborder);box-shadow:inset 0 3px 0 var(--fansglint)}
+  .coin{background:radial-gradient(circle at 35% 32%,var(--coina),var(--coinb) 55%,var(--coinc));border-color:var(--coinborder);color:var(--coinink)}
+  .fans-num{color:var(--fansink);text-shadow:3px 3px 0 var(--hardshadow)}
+  .fans-meta{color:var(--muted)}
+  .fans-lv{background:var(--fanslvbg);border-color:var(--fansborder)}
+  .fans-lv .lv{color:var(--ink);text-shadow:2px 2px 0 var(--hardshadow)}
+  .fans-lv .lv-sub{color:var(--muted)}
+  .fans-arrow{color:var(--accent2);text-shadow:2px 2px 0 var(--hardshadow)}
+  .arcade.blue{background:linear-gradient(180deg,var(--bluel),var(--blue) 55%,var(--blued));color:var(--btna-ink);
+    box-shadow:0 6px 0 var(--bluedd),6px 6px 0 #000, inset 0 3px 0 rgba(255,255,255,.5)}
+  .arcade.blue:active{box-shadow:0 1px 0 var(--bluedd),2px 2px 0 #000, inset 0 3px 0 rgba(255,255,255,.5)}
+  .arcade.orange{background:linear-gradient(180deg,var(--orangel),var(--orange) 55%,var(--oranged));color:var(--btnb-ink);
+    box-shadow:0 6px 0 var(--orangedd),6px 6px 0 #000, inset 0 3px 0 rgba(255,255,255,.5)}
+  .arcade.orange:active{box-shadow:0 1px 0 var(--orangedd),2px 2px 0 #000, inset 0 3px 0 rgba(255,255,255,.5)}
+  .tile{background:linear-gradient(180deg,var(--carda),var(--cardb));border-color:var(--lined);
+    box-shadow:5px 5px 0 #000, inset 0 3px 0 var(--cardglint)}
+  .tile .t-num{color:var(--ink);text-shadow:2px 2px 0 var(--hardshadow)}
+  .tile .t-lab{color:var(--muted)}
+  .sec-head h2{text-shadow:3px 3px 0 var(--hardshadow)}
+  .sec-head .rule{border-top-color:var(--dash)}
+  .sec-head .more{color:var(--accent)} .sec-head .more b{color:var(--gold)}
+  .work{background:linear-gradient(180deg,var(--carda),var(--cardb));border-color:var(--lined);
+    box-shadow:5px 5px 0 #000, inset 0 3px 0 var(--cardglint)}
+  .work:hover{border-color:var(--line)}
+  .work:active{box-shadow:2px 2px 0 #000, inset 0 3px 0 var(--cardglint)}
+  .work .w-title{text-shadow:2px 2px 0 var(--hardshadow)}
+  .work .w-desc{color:var(--muted)}
+  .hot{background:linear-gradient(180deg,var(--orangel),var(--orange));color:var(--btnb-ink)}
+  html[data-theme]:not([data-theme="night"]) .c-red{background:linear-gradient(180deg,color-mix(in srgb,var(--accred) 62%,#fff),var(--accred) 60%,color-mix(in srgb,var(--accred) 72%,#000))}
+  html[data-theme]:not([data-theme="night"]) .c-blue{background:linear-gradient(180deg,color-mix(in srgb,var(--accblue) 62%,#fff),var(--accblue) 60%,color-mix(in srgb,var(--accblue) 72%,#000))}
+  html[data-theme]:not([data-theme="night"]) .c-green{background:linear-gradient(180deg,color-mix(in srgb,var(--accgreen) 62%,#fff),var(--accgreen) 60%,color-mix(in srgb,var(--accgreen) 72%,#000))}
+  html[data-theme]:not([data-theme="night"]) .c-orange{background:linear-gradient(180deg,color-mix(in srgb,var(--accorange) 62%,#fff),var(--accorange) 60%,color-mix(in srgb,var(--accorange) 72%,#000))}
+  html[data-theme]:not([data-theme="night"]) .c-cyan{background:linear-gradient(180deg,color-mix(in srgb,var(--acccyan) 62%,#fff),var(--acccyan) 60%,color-mix(in srgb,var(--acccyan) 72%,#000))}
+  html[data-theme]:not([data-theme="night"]) .c-gold{background:linear-gradient(180deg,color-mix(in srgb,var(--accgold) 62%,#fff),var(--accgold) 60%,color-mix(in srgb,var(--accgold) 72%,#000))}
+  html[data-theme]:not([data-theme="night"]) .c-teal{background:linear-gradient(180deg,color-mix(in srgb,var(--accteal) 62%,#fff),var(--accteal) 60%,color-mix(in srgb,var(--accteal) 72%,#000))}
+  .today{background:linear-gradient(180deg,var(--heroa),var(--herob));border-color:var(--gold);
+    box-shadow:5px 5px 0 #000, inset 0 3px 0 var(--todayglint)}
+  .today .t-text b{color:var(--gold)}
+  .today .t-go{background:linear-gradient(180deg,var(--greenl),var(--green) 55%,var(--greend));color:var(--go-ink)}
+  .skyline{background:linear-gradient(180deg,transparent 0%,var(--skyb) 45%,var(--bg) 100%)}
+  .foot-note{color:var(--footink)} .foot-note .px{color:var(--footpx)}
+  .bottom-nav{background:linear-gradient(180deg,var(--nava),var(--navb));border-top-color:var(--lined)}
+  .bottom-nav a{color:var(--navink)}
+  .bottom-nav a.active{background:linear-gradient(180deg,var(--bluel),var(--blue) 60%,var(--blued));color:var(--btna-ink)}
+  .bottom-nav a .n-dot{background:var(--dot)}
+  .toast{background:var(--toastbg);border-color:var(--gold);color:var(--ink)}
+
+
+  /* ---------- life: avatar, windows, lamps, sky ---------- */
+  :root{--sun:#ffd21f;--sun-ray:#ffb84d;--cloud:#ffffff}
+  html[data-theme="gameboy"]{--sun:#e0f8d0;--sun-ray:#306230;--cloud:#e0f8d0}
+  .avatar{animation:avFloat 3.4s ease-in-out infinite}
+  @keyframes avFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .av-eyes{transform-box:fill-box;transform-origin:center;animation:avBlink 4.6s linear infinite}
+  @keyframes avBlink{0%,90%,100%{transform:scaleY(1)}93%,96%{transform:scaleY(.1)}}
+  .av-spark{animation:avSpark 2.8s steps(2,end) infinite}
+  @keyframes avSpark{0%,100%{opacity:1}50%{opacity:.15}}
+  .online i{animation:onlinePulse 2s ease-in-out infinite}
+  @keyframes onlinePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+  .win{animation:winToggle 14s linear infinite}
+  @keyframes winToggle{0%,44%{opacity:.95}45%,94%{opacity:.07}95%,100%{opacity:.95}}
+  .lamp-glow{animation:lampBreath 3.8s ease-in-out infinite}
+  .beacon-glow{animation:lampBreath 2.6s ease-in-out infinite}
+  @keyframes lampBreath{0%,100%{opacity:.14}50%{opacity:.34}}
+  .sky-star.tw{animation:starTw 3s steps(2,end) infinite}
+  @keyframes starTw{0%,100%{opacity:.95}50%{opacity:.25}}
+  .sky-sun,.sky-cloud{display:none}
+  /* bright themes: sun + clouds instead of moon + stars, windows mostly off */
+  html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .sky-sun,
+  html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .sky-cloud{display:block}
+  html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .sky-moon,
+  html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .sky-star{display:none}
+  html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .win{animation:none;opacity:.1}
+  html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .win-static{opacity:.16}
+  html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .lamp-glow,
+  html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .lamp-core{animation:none;opacity:.12}
+  html:is([data-theme="day"],[data-theme="gameboy"],[data-theme="snow"]) .beacon-glow{animation:none;opacity:.15}
+  @media (prefers-reduced-motion: reduce){
+    .avatar,.av-eyes,.av-spark,.online i,.win,.lamp-glow,.beacon-glow,.sky-star.tw{animation:none !important}
+  }
+  /* work titles stay on one line on phones */
+  @media(max-width:480px){
+    .work .w-title{font-size:17px;white-space:nowrap;flex-wrap:nowrap}
+  }
+  @media(max-width:360px){
+    .work .w-title{font-size:15px}
+  }
 </style>
 </head>
 <body>
@@ -348,16 +487,10 @@
   <!-- top bar -->
   <header class="topbar">
     <button class="icon-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="4" fill="#fff"/><rect x="3" y="11" width="20" height="4" fill="#fff"/><rect x="3" y="17" width="20" height="4" fill="#fff"/></svg>
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="4" fill="currentColor"/><rect x="3" y="11" width="20" height="4" fill="currentColor"/><rect x="3" y="17" width="20" height="4" fill="currentColor"/></svg>
     </button>
     <div class="top-title px"><span class="dash">--</span><span class="star">★</span> PLAYER HOME <span class="star">★</span><span class="dash">--</span></div>
-    <div style="display:flex;align-items:center;gap:10px">
-      <span class="moon" aria-hidden="true">☾</span>
-      <button class="icon-btn" id="bellBtn" aria-label="今日推荐">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3a7 7 0 0 1 7 7c0 5 2 6 2 6H4s2-1 2-6a7 7 0 0 1 7-7z" fill="#fff"/><rect x="10" y="19" width="6" height="4" rx="2" fill="#ffd21f"/></svg>
-        <span class="dot"></span>
-      </button>
-    </div>
+    <button class="theme-btn" id="themeBtn" type="button" title="深蓝夜空" aria-label="切换主题，当前深蓝夜空，点按换下一套"><span id="themeIcon" aria-hidden="true">☾</span></button>
     <nav class="menu" id="menu" aria-label="菜单">
       <a href="#works"><span class="m-ic">🎮</span>我的作品</a>
       <a href="https://m.321.market" target="_blank" rel="noopener"><span class="m-ic">💬</span>Muse 论坛</a>
@@ -376,8 +509,8 @@
         <svg class="avatar" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="oAdam新新 像素头像">
           <rect width="64" height="64" fill="#1293d8"/>
           <rect y="44" width="64" height="20" fill="#0b6fb4"/>
-          <rect x="6" y="8" width="4" height="4" fill="#fff"/><rect x="52" y="6" width="4" height="4" fill="#ffe98a"/>
-          <rect x="56" y="18" width="3" height="3" fill="#fff"/><rect x="4" y="24" width="3" height="3" fill="#bfe3ff"/>
+          <rect class="av-spark" x="6" y="8" width="4" height="4" fill="#fff"/><rect class="av-spark" style="animation-delay:.9s" x="52" y="6" width="4" height="4" fill="#ffe98a"/>
+          <rect class="av-spark" style="animation-delay:1.7s" x="56" y="18" width="3" height="3" fill="#fff"/><rect class="av-spark" style="animation-delay:.4s" x="4" y="24" width="3" height="3" fill="#bfe3ff"/>
           <!-- hoodie -->
           <rect x="14" y="52" width="36" height="12" fill="#101828"/>
           <rect x="26" y="52" width="12" height="6" fill="#1d2a44"/>
@@ -392,10 +525,12 @@
           <rect x="34" y="20" width="8" height="4" fill="#14161f"/>
           <rect x="22" y="12" width="6" height="3" fill="#2c3044"/>
           <!-- eyes / brows / smile / blush -->
-          <rect x="25" y="33" width="4" height="6" fill="#14161f"/>
-          <rect x="36" y="33" width="4" height="6" fill="#14161f"/>
-          <rect x="26" y="34" width="2" height="2" fill="#fff"/>
-          <rect x="37" y="34" width="2" height="2" fill="#fff"/>
+          <g class="av-eyes">
+            <rect x="25" y="33" width="4" height="6" fill="#14161f"/>
+            <rect x="36" y="33" width="4" height="6" fill="#14161f"/>
+            <rect x="26" y="34" width="2" height="2" fill="#fff"/>
+            <rect x="37" y="34" width="2" height="2" fill="#fff"/>
+          </g>
           <rect x="24" y="30" width="6" height="2" fill="#14161f"/>
           <rect x="35" y="30" width="6" height="2" fill="#14161f"/>
           <rect x="29" y="43" width="7" height="2" fill="#b3543f"/>
@@ -418,10 +553,10 @@
     </div>
     <p class="slogan">一个还在市场摸爬滚打的人。研究 Crypto，折腾 AI，持续学习，持续 Build，持续开源。</p>
 
-    <a class="fans-bar" id="fansBar" href="https://x.com/0xkillcoin" target="_blank" rel="noopener" aria-label="X 账号 @0xkillcoin，16,346 粉丝">
+    <a class="fans-bar" id="fansBar" href="https://x.com/0xkillcoin" target="_blank" rel="noopener" aria-label="X 账号 @0xkillcoin，16,351 粉丝">
       <span class="coin" aria-hidden="true">★</span>
       <span class="fans-main">
-        <span class="fans-num px"><span id="fansCount">16,346</span><small>粉丝</small></span>
+        <span class="fans-num px"><span id="fansCount">16,351</span><small>粉丝</small></span>
         <span class="fans-meta" id="fansMeta">@0xkillcoin · 12月29日更新</span>
       </span>
       <span class="fans-lv">
@@ -481,7 +616,7 @@
         <svg viewBox="0 0 48 48"><path d="M24 6 40 15v18L24 42 8 33V15Z" fill="#eaffea" stroke="#127a24" stroke-width="3" stroke-linejoin="round"/><path d="M8 15l16 9 16-9M24 24v18" fill="none" stroke="#127a24" stroke-width="3"/><path d="M24 6 16 19l16 9 8-13" fill="none" stroke="#57d977" stroke-width="2.4"/></svg>
       </span>
       <span class="w-body">
-        <span class="w-title">PromptVault 提示词库</span>
+        <span class="w-title">提示词库</span>
         <span class="w-desc" style="display:block">1000+ 种画风提示词 · 每种带配图，填空就能用</span>
       </span>
       <span class="w-play c-green" aria-hidden="true">▶</span>
@@ -554,7 +689,7 @@
   <a href="https://x.com/0xkillcoin" target="_blank" rel="noopener"><span class="n-ic" aria-hidden="true">𝕏</span>我的</a>
 </nav>
 
-<div class="toast" id="toast" role="status">⚡ 今日推荐：AI 配音工作台</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
@@ -572,17 +707,50 @@
   });
   menu.addEventListener("click", function(){ menu.classList.remove("open"); });
 
-  /* bell -> toast + scroll to today */
+  /* toast */
   var toast = document.getElementById("toast"), toastTimer = null;
-  document.getElementById("bellBtn").addEventListener("click", function(){
+  function showToast(msg){
+    toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
-    document.getElementById("today").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+  }
+
+  /* theme: click the moon/sun button to cycle to the next theme (no picker) */
+  var THEMES = [
+    {id:"night",     name:"深蓝夜空",    icon:"☾", scheme:"dark"},
+    {id:"day",       name:"白天晴空",    icon:"☀", scheme:"light"},
+    {id:"gameboy",   name:"Game Boy 绿屏", icon:"▣", scheme:"light"},
+    {id:"blackgold", name:"黑金",        icon:"◆", scheme:"dark"},
+    {id:"deepsea",   name:"深海青",      icon:"≈", scheme:"dark"},
+    {id:"snow",      name:"雪原",        icon:"❄", scheme:"light"},
+    {id:"forest",    name:"森林绿",      icon:"♣", scheme:"dark"}
+  ];
+  var themeBtn = document.getElementById("themeBtn");
+  var themeIcon = document.getElementById("themeIcon");
+  var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+  function themeIndex(){
+    var id = document.documentElement.getAttribute("data-theme") || "night";
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return i;
+    return 0;
+  }
+  function applyTheme(i, announce){
+    var t = THEMES[i];
+    document.documentElement.setAttribute("data-theme", t.id);
+    if (schemeMeta) schemeMeta.setAttribute("content", t.scheme);
+    themeIcon.textContent = t.icon;
+    themeBtn.title = t.name;
+    themeBtn.setAttribute("aria-label", "切换主题，当前" + t.name + "，点按换下一套");
+    try { localStorage.setItem("321-theme", t.id); } catch (e) {}
+    if (announce) showToast("主题：" + t.name);
+  }
+  themeBtn.addEventListener("click", function(){
+    applyTheme((themeIndex() + 1) % THEMES.length, true);
   });
+  applyTheme(themeIndex(), false);
 
   /* ===== 粉丝数配置：每天更新只改这里一处（count 粉丝数，updated 更新日期） ===== */
-  var FANS = { count: 16346, updated: "2026-12-29" };
+  var FANS = { count: 16351, updated: "2026-12-29" };
 
   var el = document.getElementById("fansCount"), target = FANS.count;
   var lvText = "LV." + Math.max(1, Math.floor(FANS.count / 1000));
@@ -620,13 +788,29 @@
   /* ---- pixel city skyline (deterministic) ---- */
   var svg = document.getElementById("city");
   var NS = "http://www.w3.org/2000/svg";
-  function rect(x,y,w,h,fill,op){
+  function rect(x,y,w,h,fill,op,parent,cls){
     var r = document.createElementNS(NS,"rect");
     r.setAttribute("x",x); r.setAttribute("y",y);
     r.setAttribute("width",w); r.setAttribute("height",h);
-    r.setAttribute("fill",fill);
+    if (fill.indexOf("var(") === 0) r.style.fill = fill; else r.setAttribute("fill",fill);
     if (op != null) r.setAttribute("opacity",op);
-    svg.appendChild(r); return r;
+    if (cls) r.setAttribute("class",cls);
+    (parent || svg).appendChild(r); return r;
+  }
+  function group(cls){
+    var g = document.createElementNS(NS,"g");
+    g.setAttribute("class",cls); svg.appendChild(g); return g;
+  }
+  /* some windows switch on/off on their own slow rhythm, the rest stay lit */
+  function tagWindow(r){
+    if (!reduce && rnd() < .55){
+      r.setAttribute("class","win");
+      r.style.animationDuration = (9 + rnd() * 17).toFixed(1) + "s";
+      r.style.animationDelay = (-rnd() * 24).toFixed(1) + "s";
+    } else {
+      r.setAttribute("class","win-static");
+    }
+    return r;
   }
   var seed = 321;
   function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
@@ -634,47 +818,72 @@
   /* stars + moon */
   for (var i=0;i<70;i++){
     var sx = Math.floor(rnd()*900), sy = Math.floor(rnd()*95), s = rnd()>.85?4:2;
-    rect(sx, sy, s, s, rnd()>.8 ? "#ffe98a" : "#cfe8ff", .45 + rnd()*.55);
+    var star = rect(sx, sy, s, s, rnd()>.8 ? "var(--skystar2)" : "var(--skystar)", .45 + rnd()*.55, null, "sky-star");
+    if (!reduce && rnd() < .5){
+      star.setAttribute("class","sky-star tw");
+      star.style.animationDuration = (2.2 + rnd() * 2.6).toFixed(1) + "s";
+      star.style.animationDelay = (-rnd() * 4).toFixed(1) + "s";
+    }
   }
   /* crescent moon (pixel blocks) */
+  var gMoon = group("sky-moon");
   var moonRows = {0:[3,4,5],1:[1,2,3,4],2:[0,1,2,3],3:[0,1,2],4:[0,1,2],5:[0,1,2],6:[0,1,2],7:[0,1,2,3],8:[1,2,3,4],9:[3,4,5]};
   Object.keys(moonRows).forEach(function(r){
-    moonRows[r].forEach(function(c){ rect(682 + c*4, 14 + (+r)*4, 4, 4, "#dff2ff"); });
+    moonRows[r].forEach(function(c){ rect(682 + c*4, 14 + (+r)*4, 4, 4, "var(--citymoon)", null, gMoon); });
   });
-  rect(724, 30, 4, 4, "#ffe98a"); rect(716, 22, 3, 3, "#fff");
+  rect(724, 30, 4, 4, "var(--skystar2)", null, null, "sky-star");
+  rect(716, 22, 3, 3, "var(--skystar)", null, null, "sky-star");
+
+  /* bright themes swap the moon for a pixel sun and stars for clouds */
+  var gSun = group("sky-sun");
+  [[698,4,4,10],[698,54,4,10],[670,32,10,4],[720,32,10,4],
+   [678,12,6,6],[716,12,6,6],[678,50,6,6],[716,50,6,6]].forEach(function(ray){
+    rect(ray[0], ray[1], ray[2], ray[3], "var(--sun-ray)", null, gSun);
+  });
+  [[-16,12],[-12,24],[-8,32],[-4,36],[0,36],[4,36],[8,32],[12,24],[16,12]].forEach(function(row){
+    rect(700 - row[1]/2, 32 + row[0], row[1], 4, "var(--sun)", null, gSun);
+  });
+  function cloud(cx, cy, op){
+    var g = group("sky-cloud");
+    rect(cx, cy + 8, 52, 10, "var(--cloud)", op, g);
+    rect(cx + 8, cy, 22, 10, "var(--cloud)", op, g);
+    rect(cx + 28, cy + 3, 18, 8, "var(--cloud)", op, g);
+  }
+  cloud(96, 24, .92); cloud(286, 14, .8); cloud(430, 10, .65);
+  cloud(548, 28, .88); cloud(796, 18, .92);
 
   /* back buildings */
   var x = -10;
   while (x < 910){
     var bw = 46 + Math.floor(rnd()*54), bh = 58 + Math.floor(rnd()*72);
-    rect(x, 196-bh, bw, bh, "#0a1f5c");
-    if (rnd()>.6) rect(x + bw/2 - 3, 196-bh-12, 6, 12, "#0a1f5c");
+    rect(x, 196-bh, bw, bh, "var(--cityback)");
+    if (rnd()>.6) rect(x + bw/2 - 3, 196-bh-12, 6, 12, "var(--cityback)");
     for (var wy=196-bh+10; wy<186; wy+=13){
       for (var wx=x+7; wx<x+bw-8; wx+=13){
-        if (rnd()>.62) rect(wx, wy, 5, 7, rnd()>.25 ? "#ffd76a" : "#9fd8ff", .55 + rnd()*.45);
+        if (rnd()>.62) tagWindow(rect(wx, wy, 5, 7, rnd()>.25 ? "var(--wina)" : "var(--winb)", .55 + rnd()*.45));
       }
     }
     x += bw + 4 + Math.floor(rnd()*10);
   }
   /* hero tower with beacon */
-  rect(404, 52, 54, 144, "#0d2a73");
-  rect(420, 38, 22, 14, "#0d2a73");
-  rect(429, 24, 4, 14, "#0d2a73");
-  rect(427, 18, 8, 8, "#37d5ff");
-  rect(425, 16, 12, 12, "#37d5ff", .25);
+  rect(404, 52, 54, 144, "var(--citytower)");
+  rect(420, 38, 22, 14, "var(--citytower)");
+  rect(429, 24, 4, 14, "var(--citytower)");
+  rect(427, 18, 8, 8, "var(--beacon)");
+  rect(425, 16, 12, 12, "var(--beacon)", .25, null, "beacon-glow");
   for (var ty=64; ty<186; ty+=13){
     for (var tx=412; tx<448; tx+=13){
-      if (rnd()>.4) rect(tx, ty, 5, 7, "#ffd76a", .7 + rnd()*.3);
+      if (rnd()>.4) tagWindow(rect(tx, ty, 5, 7, "var(--wina)", .7 + rnd()*.3));
     }
   }
   /* front silhouettes */
   x = -16;
   while (x < 910){
     var fw = 60 + Math.floor(rnd()*70), fh = 30 + Math.floor(rnd()*42);
-    rect(x, 196-fh, fw, fh, "#04103f");
+    rect(x, 196-fh, fw, fh, "var(--cityfront)");
     for (var fy=196-fh+9; fy<188; fy+=12){
       for (var fx=x+8; fx<x+fw-9; fx+=14){
-        if (rnd()>.7) rect(fx, fy, 5, 6, "#ffb84d", .8);
+        if (rnd()>.7) tagWindow(rect(fx, fy, 5, 6, "var(--winc)", .8));
       }
     }
     x += fw + 8 + Math.floor(rnd()*16);
@@ -682,17 +891,17 @@
   /* trees row */
   for (var gx=0; gx<900; gx+=14){
     var gh = 12 + Math.floor(rnd()*14);
-    rect(gx, 210-gh, 16, gh, rnd()>.5 ? "#0d5c2e" : "#12803c");
-    rect(gx+3, 204-gh, 10, 8, "#17a34a");
+    rect(gx, 210-gh, 16, gh, rnd()>.5 ? "var(--treea)" : "var(--treeb)");
+    rect(gx+3, 204-gh, 10, 8, "var(--treec)");
   }
-  rect(0, 204, 900, 6, "#083d20");
+  rect(0, 204, 900, 6, "var(--ground)");
   /* street lamps */
   [96, 792].forEach(function(lx){
-    rect(lx, 150, 4, 48, "#0a1430");
-    rect(lx-7, 134, 18, 18, "#ffd76a", .22);
-    rect(lx-4, 137, 12, 12, "#ffca3d");
-    rect(lx-2, 139, 8, 8, "#fff3c4");
-    rect(lx-5, 133, 14, 4, "#0a1430");
+    rect(lx, 150, 4, 48, "var(--lamppole)");
+    rect(lx-7, 134, 18, 18, "var(--wina)", .22, null, "lamp-glow");
+    rect(lx-4, 137, 12, 12, "var(--lamp)", null, null, "lamp-core");
+    rect(lx-2, 139, 8, 8, "var(--lampcore)", null, null, "lamp-core");
+    rect(lx-5, 133, 14, 4, "var(--lamppole)");
   });
   /* tiny pixel character sitting right */
   var cx = 726, cy = 172;
@@ -700,7 +909,7 @@
   rect(cx+2, cy-4, 16, 6, "#14161f");          /* hair */
   rect(cx+2, cy+2, 4, 8, "#14161f");
   rect(cx+7, cy+4, 3, 3, "#14161f");           /* eye */
-  rect(cx+2, cy+10, 16, 12, "#1677ff");        /* hoodie */
+  rect(cx+2, cy+10, 16, 12, "var(--blue)");        /* hoodie */
   rect(cx, cy+22, 10, 5, "#101828");           /* legs */
   rect(cx+12, cy+22, 10, 5, "#101828");
   rect(cx+16, cy+12, 8, 4, "#ffd9b3");         /* arm */
