@@ -1,236 +1,710 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>321.MARKET · oAdam新新</title>
-<meta name="description" content="321.MARKET — oAdam新新的主页：321 论坛、Muse 邀请码共享池、PromptVault、AI 配音、视频分镜、译文库与 Media Downloader。">
-<meta name="theme-color" content="#0a1024">
-<meta property="og:title" content="321.MARKET · oAdam新新">
-<meta property="og:description" content="一起玩，工具开源。精选作品与工具入口都在这里。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://321.market/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a1024'/%3E%3Crect x='2' y='2' width='12' height='12' fill='none' stroke='%23ffd23f' stroke-width='2'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23ffd23f'/%3E%3C/svg%3E">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>oAdam新新 · 321.market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --night:#0a1024; --night2:#0d1530; --panel:#141e3d; --panel2:#1a2750;
-  --ink:#f2f5ff; --muted:#aeb9dc; --gold:#ffd23f; --blue:#2f6bff;
-  --orange:#ff7a1a; --red:#e83a2f; --green:#2fd66f; --line:#05081a;
-  --shadow:6px 6px 0 var(--line);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  background:var(--night); color:var(--ink); min-height:100dvh;
-  -webkit-tap-highlight-color:transparent; overflow-x:hidden;
-  line-height:1.55;
-}
-/* pixel star field: hard square dots, no gradient wash */
-.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-.stars i{position:absolute;width:4px;height:4px;background:#dbe6ff;opacity:.85}
-.stars i:nth-child(3n){width:3px;height:3px;opacity:.5}
-.stars i:nth-child(5n){background:var(--gold);opacity:.9}
-.stars i:nth-child(7n){width:6px;height:6px;opacity:.35}
-@media (prefers-reduced-motion:no-preference){
-  .stars i{animation:twinkle 2.8s steps(2,end) infinite}
-  .stars i:nth-child(2n){animation-delay:1.4s}
-  @keyframes twinkle{50%{opacity:.25}}
-}
-.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:28px 18px 0}
-/* ---------- hero ---------- */
-.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:12px;letter-spacing:.14em;color:var(--muted)}
-.hud .lv{color:var(--line);background:var(--gold);padding:3px 8px;font-weight:700;
-  border:2px solid var(--line);box-shadow:3px 3px 0 var(--line)}
-.hero{text-align:center;padding:34px 0 8px}
-.brand{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:clamp(38px,11vw,64px);font-weight:800;letter-spacing:.02em;line-height:1.05;
-  text-shadow:4px 4px 0 var(--line)}
-.brand .dot{color:var(--gold)}
-.who{margin-top:14px;font-size:17px;color:var(--ink)}
-.who b{color:var(--gold)}
-.tag{margin-top:6px;color:var(--muted);font-size:14px}
-.score{margin:26px auto 0;max-width:420px;background:var(--panel);
-  border:3px solid var(--line);box-shadow:var(--shadow);padding:16px 18px 14px}
-.score .label{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;
-  letter-spacing:.28em;color:var(--muted)}
-.score .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:44px;
-  font-weight:800;color:var(--gold);line-height:1.15;font-variant-numeric:tabular-nums;
-  text-shadow:3px 3px 0 var(--line)}
-.score .unit{font-size:14px;color:var(--ink);margin-left:6px}
-.score .note{font-size:12px;color:var(--muted);margin-top:2px}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:52px;padding:12px 26px;font-size:16px;font-weight:700;text-decoration:none;
-  color:#fff;border:3px solid var(--line);box-shadow:var(--shadow);
-  user-select:none;transition:transform .08s ease-out,box-shadow .08s ease-out}
-.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--line)}
-.btn:focus-visible,a.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.btn-blue{background:var(--blue)}
-.btn-orange{background:var(--orange);color:#1a0e02}
-.btn svg{width:18px;height:18px;flex:none}
-/* ---------- works ---------- */
-.works{margin-top:44px}
-.works h2{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;
-  letter-spacing:.3em;color:var(--muted);display:flex;align-items:center;gap:12px}
-.works h2::after{content:"";flex:1;height:4px;
-  background:repeating-linear-gradient(90deg,var(--panel2) 0 8px,transparent 8px 16px)}
-.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.card.feature{grid-column:1/-1}}
-.card{position:relative;display:block;text-decoration:none;color:var(--ink);
-  background:var(--panel);border:3px solid var(--line);box-shadow:var(--shadow);
-  padding:18px 18px 16px;min-height:44px;
-  transition:transform .08s ease-out,box-shadow .08s ease-out,background .12s ease-out}
-.card:hover{background:var(--panel2)}
-.card:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--line)}
-.card .stage{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;
-  letter-spacing:.24em;color:var(--muted)}
-.card h3{font-size:19px;margin-top:6px;line-height:1.35}
-.card p{margin-top:6px;font-size:14px;color:var(--muted)}
-.card .go{margin-top:12px;font-family:ui-monospace,Menlo,Consolas,monospace;
-  font-size:12px;letter-spacing:.18em;color:var(--gold)}
-.card.feature{background:var(--red);color:#fff}
-.card.feature:hover{background:#f04438}
-.card.feature .stage,.card.feature p{color:#ffd9d4}
-.card.feature .go{color:#fff}
-.badge{position:absolute;top:-12px;right:14px;background:var(--gold);color:var(--line);
-  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:800;
-  letter-spacing:.12em;padding:3px 9px;border:3px solid var(--line);
-  box-shadow:3px 3px 0 var(--line);transform:rotate(2deg)}
-/* ---------- footer skyline ---------- */
-footer{margin-top:52px;text-align:center}
-.foot-line{font-size:14px;color:var(--muted);padding:0 18px}
-.foot-line b{color:var(--ink)}
-.skyline{display:block;width:100%;height:auto;margin-top:20px}
-.safe{height:env(safe-area-inset-bottom)}
-@media (prefers-reduced-motion:reduce){
-  .btn,.card{transition:none}
-}
+  :root{
+    --bg:#030b30; --bg2:#04124a; --panel:#071b57; --panel2:#0a2470;
+    --line:#1f6bff; --line-d:#0a2f7d; --ink:#eaf2ff; --muted:#9db9ee;
+    --blue:#1677ff; --blue-l:#4da3ff; --orange:#ff6a00; --orange-l:#ffa02e;
+    --green:#3ed63e; --green-d:#1d9e2b; --gold:#ffd21f; --cyan:#37d5ff; --red:#ff3b4e;
+    --shadow:6px 6px 0 #000;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); background-color:#030b30;
+    font-family:"Noto Sans SC",system-ui,sans-serif;
+    background:
+      radial-gradient(2px 2px at 12% 8%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 84% 14%, #bfe3ff 50%, transparent 51%),
+      radial-gradient(3px 3px at 66% 4%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 30% 22%, #8fd8ff 50%, transparent 51%),
+      radial-gradient(2px 2px at 94% 34%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 5% 42%, #bfe3ff 50%, transparent 51%),
+      radial-gradient(3px 3px at 46% 12%, #ffe98a 50%, transparent 51%),
+      radial-gradient(2px 2px at 76% 52%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 18% 64%, #8fd8ff 50%, transparent 51%),
+      radial-gradient(2px 2px at 90% 74%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 38% 84%, #bfe3ff 50%, transparent 51%),
+      linear-gradient(180deg,#02072a 0%, var(--bg) 30%, #05164f 78%, #030b30 100%);
+    background-attachment:fixed;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    overflow-x:hidden;
+  }
+  .px{font-family:"Press Start 2P","Noto Sans SC",monospace}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:640px;margin:0 auto;padding:14px 16px 0}
+  @media(min-width:920px){ .wrap{max-width:1060px;padding:22px 28px 0} }
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;position:relative}
+  .icon-btn{
+    width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+    background:linear-gradient(180deg,var(--blue-l),var(--blue) 55%,#0d55c4);
+    border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000, inset 0 3px 0 rgba(255,255,255,.45);
+    transition:transform .06s, box-shadow .06s;position:relative;
+  }
+  .icon-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000, inset 0 3px 0 rgba(255,255,255,.45)}
+  .icon-btn .dot{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:var(--orange);border:3px solid #000}
+  .top-title{font-size:15px;letter-spacing:2px;color:var(--cyan);text-shadow:2px 2px 0 #000;display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .top-title .star{color:var(--cyan);font-size:16px}
+  .top-title .dash{color:#2b5fc4;letter-spacing:-2px}
+  .moon{color:#cfe8ff;font-size:22px;text-shadow:0 0 12px #7cc4ff}
+  @media(max-width:420px){ .top-title{font-size:12px} .top-title .dash{display:none} }
+
+  .menu{
+    position:absolute;top:62px;left:0;z-index:30;min-width:220px;padding:8px;
+    background:var(--panel);border:3px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+    display:none;
+  }
+  .menu.open{display:block}
+  .menu a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:8px;font-weight:900;font-size:16px}
+  .menu a:active,.menu a:hover{background:var(--panel2)}
+  .menu .m-ic{width:26px;text-align:center}
+
+  /* ---------- hero card ---------- */
+  .hero{
+    background:linear-gradient(180deg,#0a2470,#061650 70%);
+    border:3px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow), inset 0 0 0 3px #04103f, inset 0 3px 0 rgba(120,190,255,.5);
+    padding:18px;position:relative;overflow:hidden;
+  }
+  .hero::before,.hero::after{content:"✦";position:absolute;color:var(--gold);text-shadow:2px 2px 0 #000}
+  .hero::before{top:12px;right:16px;font-size:20px}
+  .hero::after{top:36px;right:44px;font-size:13px;color:#ffe98a}
+  .hero-main{display:flex;gap:16px;align-items:flex-start}
+  .avatar-box{flex:0 0 118px;position:relative}
+  .online{
+    position:absolute;top:-10px;left:2px;z-index:2;display:flex;align-items:center;gap:5px;
+    background:#03102e;border:2px solid #000;border-radius:6px;padding:2px 7px;
+    font-size:10px;color:var(--green);letter-spacing:1px;
+  }
+  .online i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 1.6s steps(2) infinite}
+  @keyframes blink{50%{opacity:.35}}
+  .avatar{width:118px;height:118px;display:block;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;background:#1293d8}
+  .lv-badge{
+    position:absolute;right:-6px;bottom:-10px;z-index:2;
+    background:linear-gradient(180deg,var(--orange-l),var(--orange));
+    border:3px solid #000;border-radius:8px;padding:4px 9px;
+    font-size:13px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:3px 3px 0 #000;
+  }
+  .hero-text{min-width:0;padding-top:2px}
+  .name{
+    margin:0;font-size:clamp(30px,8.4vw,46px);font-weight:900;line-height:1.15;letter-spacing:1px;
+    text-shadow:2px 2px 0 #0d55c4, 4px 4px 0 #000;display:flex;align-items:baseline;gap:3px;flex-wrap:nowrap;white-space:nowrap;
+  }
+  .name .latin{font-family:"Press Start 2P",monospace;font-size:.72em;letter-spacing:0}
+  .role{
+    display:inline-flex;align-items:center;gap:7px;margin-top:12px;
+    background:#04103f;border:2px solid #123a8f;border-radius:7px;padding:5px 10px;
+    font-size:14px;font-weight:700;color:#cfe4ff;
+  }
+  .role .dia{color:var(--cyan)}
+  .slogan{margin:16px 2px 0;font-size:16px;font-weight:700;color:#bcd6ff;line-height:1.55}
+  .slogan .heart{color:var(--cyan)}
+  @media(max-width:480px){
+    .hero{padding:16px 14px}
+    .hero-main{gap:13px}
+    .avatar-box{flex-basis:98px} .avatar{width:98px;height:98px}
+    .name{font-size:31px}
+    .role{font-size:12.5px;padding:5px 8px;white-space:nowrap;margin-top:10px}
+    .slogan{font-size:15px}
+  }
+
+  .fans-bar{
+    margin-top:22px;display:flex;align-items:center;gap:14px;
+    background:#04103f;border:3px solid #123a8f;border-radius:12px;
+    box-shadow:inset 0 3px 0 rgba(120,190,255,.25);
+    padding:12px 16px;min-height:64px;
+  }
+  .coin{
+    flex:0 0 44px;width:44px;height:44px;border-radius:50%;
+    background:radial-gradient(circle at 35% 32%,#fff3a6,#ffd21f 55%,#e09a00);
+    border:3px solid #8a5a00;display:grid;place-items:center;color:#8a5a00;font-size:20px;
+    box-shadow:3px 3px 0 #000;animation:coinflip 3.2s ease-in-out infinite;
+  }
+  @keyframes coinflip{0%,72%,100%{transform:scaleX(1)}82%{transform:scaleX(.15)}92%{transform:scaleX(1)}}
+  .fans-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .fans-num{display:flex;align-items:baseline;gap:8px;font-size:clamp(22px,6.4vw,32px);color:var(--gold);text-shadow:3px 3px 0 #000;white-space:nowrap;line-height:1}
+  .fans-num small{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:16px}
+  .fans-meta{font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fans-lv{
+    flex:0 0 auto;display:flex;align-items:center;gap:9px;
+    background:#071b57;border:2px solid #123a8f;border-radius:10px;padding:7px 12px;
+  }
+  .trophy{font-size:26px;filter:drop-shadow(3px 3px 0 #000);line-height:1}
+  .fans-lv .lv{display:block;font-size:15px;color:#fff;text-shadow:2px 2px 0 #000;white-space:nowrap}
+  .fans-lv .lv-sub{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:4px;white-space:nowrap}
+  .fans-arrow{flex:0 0 auto;color:var(--orange-l);font-size:26px;font-weight:900;text-shadow:2px 2px 0 #000;line-height:1}
+  @media(max-width:560px){
+    .fans-bar{gap:10px;padding:11px 12px;min-height:60px}
+    .coin{flex-basis:38px;width:38px;height:38px;font-size:17px}
+    .fans-num{font-size:19px;gap:6px}
+    .fans-num small{font-size:14px}
+    .fans-meta{font-size:11.5px}
+    .fans-lv{gap:0;padding:7px 9px}
+    .trophy{display:none}
+    .fans-lv .lv{font-size:12px}
+    .fans-lv .lv-sub{display:none}
+    .fans-arrow{display:none}
+  }
+
+
+  /* ---------- arcade buttons ---------- */
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .arcade{
+    min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;
+    border:3px solid #000;border-radius:12px;padding:10px 8px;
+    font-size:clamp(18px,5.2vw,23px);font-weight:900;color:#fff;letter-spacing:1px;
+    text-shadow:2px 2px 0 rgba(0,0,0,.5);
+    transition:transform .06s, box-shadow .06s;
+  }
+  .arcade.blue{background:linear-gradient(180deg,var(--blue-l),var(--blue) 55%,#0d55c4);box-shadow:0 6px 0 #062a66,6px 6px 0 #000, inset 0 3px 0 rgba(255,255,255,.5)}
+  .arcade.orange{background:linear-gradient(180deg,var(--orange-l),var(--orange) 55%,#d64f00);box-shadow:0 6px 0 #7a2c00,6px 6px 0 #000, inset 0 3px 0 rgba(255,255,255,.5)}
+  .arcade:active{transform:translate(3px,5px)}
+  .arcade.blue:active{box-shadow:0 1px 0 #062a66,2px 2px 0 #000, inset 0 3px 0 rgba(255,255,255,.5)}
+  .arcade.orange:active{box-shadow:0 1px 0 #7a2c00,2px 2px 0 #000, inset 0 3px 0 rgba(255,255,255,.5)}
+  .arcade .play-tri{font-size:.85em}
+
+  /* ---------- stat tiles ---------- */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;align-items:stretch}
+  .tile{
+    background:linear-gradient(180deg,#081e5e,#051442);
+    border:3px solid var(--line-d);border-radius:12px;box-shadow:5px 5px 0 #000, inset 0 3px 0 rgba(120,190,255,.3);
+    padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:7px;min-height:124px;text-align:center;min-width:0;
+  }
+  .tile .t-ic{font-size:30px;filter:drop-shadow(3px 3px 0 #000);line-height:1}
+  .tile .t-num{display:block;font-size:clamp(19px,5.4vw,24px);font-weight:900;color:#fff;text-shadow:2px 2px 0 #000;line-height:1.2;white-space:nowrap}
+  .tile .t-lab{font-size:14.5px;color:var(--muted);font-weight:700;margin-top:4px;white-space:nowrap;letter-spacing:1px}
+  @media(max-width:480px){
+    .tiles{gap:10px}
+    .tile{padding:14px 4px 12px;gap:6px;min-height:116px}
+    .tile .t-ic{font-size:27px}
+    .tile .t-num{font-size:20px}
+    .tile .t-lab{font-size:14px;letter-spacing:.5px}
+  }
+  @media(max-width:340px){
+    .tile .t-lab{font-size:13px;letter-spacing:0}
+    .tile .t-num{font-size:18px}
+  }
+  @media(max-width:480px){
+    .work{gap:11px;padding:11px 12px;min-height:86px}
+    .work .w-ic{flex-basis:56px;width:56px;height:56px}
+    .work .w-ic svg{width:34px;height:34px}
+    .work .w-play{flex-basis:46px;width:46px;height:46px;font-size:16px}
+    .work .w-title{font-size:18px;gap:7px}
+    .work .w-desc{font-size:13.5px}
+  }
+
+  /* ---------- works ---------- */
+  .sec-head{display:flex;align-items:center;gap:12px;margin:30px 2px 16px}
+  .sec-head .flag{font-size:26px;filter:drop-shadow(3px 3px 0 #000)}
+  .sec-head h2{margin:0;font-size:clamp(19px,5.6vw,26px);font-weight:900;letter-spacing:1px;text-shadow:3px 3px 0 #000;white-space:nowrap}
+  .sec-head h2 .en{font-family:"Press Start 2P",monospace;font-size:.78em;margin-right:8px}
+  .sec-head .rule{flex:1;height:0;border-top:4px dotted #2b5fc4;min-width:14px}
+  .sec-head .more{color:var(--cyan);font-size:14px;letter-spacing:1px;white-space:nowrap;padding:10px 2px}
+  .sec-head .more b{color:var(--gold)}
+
+  .works{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:920px){ .works{grid-template-columns:1fr 1fr} }
+  .work{
+    display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;min-height:92px;
+    background:linear-gradient(180deg,#081e5e,#051442);
+    border:3px solid var(--line-d);border-radius:14px;
+    box-shadow:5px 5px 0 #000, inset 0 3px 0 rgba(120,190,255,.28);
+    transition:transform .06s, box-shadow .06s, border-color .12s;position:relative;
+  }
+  .work:hover{border-color:var(--line)}
+  .work:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000, inset 0 3px 0 rgba(120,190,255,.28)}
+  .work .w-ic{
+    flex:0 0 66px;width:66px;height:66px;border:3px solid #000;border-radius:11px;
+    display:grid;place-items:center;box-shadow:4px 4px 0 #000, inset 0 3px 0 rgba(255,255,255,.45);
+    position:relative;overflow:hidden;
+  }
+  .work .w-ic svg{width:40px;height:40px}
+  .work .w-body{min-width:0;flex:1}
+  .work .w-title{font-size:clamp(18px,5.2vw,22px);font-weight:900;letter-spacing:.5px;text-shadow:2px 2px 0 #000;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .hot{
+    font-family:"Press Start 2P",monospace;font-size:10px;color:#fff;letter-spacing:1px;
+    background:linear-gradient(180deg,var(--orange-l),var(--orange));
+    border:2px solid #000;border-radius:6px;padding:4px 7px 3px;box-shadow:2px 2px 0 #000;text-shadow:1px 1px 0 rgba(0,0,0,.5);
+  }
+  .work .w-desc{margin-top:5px;font-size:14.5px;color:var(--muted);font-weight:700;line-height:1.45}
+  .work .w-play{
+    flex:0 0 54px;width:54px;height:54px;border:3px solid #000;border-radius:11px;
+    display:grid;place-items:center;color:#fff;font-size:19px;
+    text-shadow:2px 2px 0 rgba(0,0,0,.5);
+    box-shadow:4px 4px 0 #000, inset 0 3px 0 rgba(255,255,255,.5);
+  }
+  .c-blue{background:linear-gradient(180deg,var(--blue-l),var(--blue) 60%,#0d55c4)}
+  .c-green{background:linear-gradient(180deg,#6df06d,var(--green) 55%,var(--green-d))}
+  .c-orange{background:linear-gradient(180deg,var(--orange-l),var(--orange) 60%,#d64f00)}
+  .c-cyan{background:linear-gradient(180deg,#6fe3ff,#12b5e5 60%,#0783b8)}
+  .c-gold{background:linear-gradient(180deg,#ffe066,#f5b800 60%,#c98a00)}
+  .c-teal{background:linear-gradient(180deg,#3fe0c5,#0db894 60%,#077a63)}
+  .c-red{background:linear-gradient(180deg,#ff7a85,var(--red) 60%,#c21828)}
+
+  /* ---------- today banner ---------- */
+  .today{
+    margin-top:18px;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 12px 10px 16px;
+    background:linear-gradient(180deg,#0a2470,#061650);
+    border:3px solid var(--gold);border-radius:12px;
+    box-shadow:5px 5px 0 #000, inset 0 3px 0 rgba(255,233,138,.35);
+  }
+  .today .bolt{font-size:26px;filter:drop-shadow(3px 3px 0 #000)}
+  .today .t-text{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.45}
+  .today .t-text b{color:var(--gold);font-weight:900;margin-right:8px;white-space:nowrap}
+  .today .t-go{
+    flex:0 0 auto;min-height:48px;display:flex;align-items:center;padding:8px 16px;
+    background:linear-gradient(180deg,#6df06d,var(--green) 55%,var(--green-d));
+    border:3px solid #000;border-radius:10px;font-weight:900;font-size:17px;color:#fff;
+    text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:4px 4px 0 #000, inset 0 3px 0 rgba(255,255,255,.5);
+    transition:transform .06s, box-shadow .06s;
+  }
+  .today .t-go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000, inset 0 3px 0 rgba(255,255,255,.5)}
+
+  /* ---------- skyline ---------- */
+  .skyline{margin:26px -16px 0;position:relative;background:linear-gradient(180deg,rgba(4,18,74,0) 0%,#04124a 45%,#030b30 100%);border-radius:0}
+  @media(min-width:920px){ .skyline{margin-left:-28px;margin-right:-28px} }
+  .skyline svg{display:block;width:100%;height:auto}
+  .foot-note{text-align:center;color:#5f7fc4;font-size:13px;font-weight:700;padding:16px 0 6px;letter-spacing:1px}
+  .foot-note .px{font-size:11px;color:#7d9bdb}
+
+  /* ---------- bottom nav ---------- */
+  .bottom-nav{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:40;
+    width:min(1060px,100%);
+    background:linear-gradient(180deg,#071b57,#04103f);
+    border-top:3px solid var(--line-d);
+    box-shadow:0 -4px 0 rgba(0,0,0,.55);
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .bottom-nav a{
+    min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    border-radius:10px;font-size:14px;font-weight:900;color:#8fb0e8;position:relative;
+  }
+  .bottom-nav a .n-ic{font-size:23px;line-height:1;filter:drop-shadow(2px 2px 0 #000)}
+  .bottom-nav a.active{
+    color:#fff;background:linear-gradient(180deg,var(--blue-l),var(--blue) 60%,#0d55c4);
+    border:3px solid #000;box-shadow:4px 4px 0 #000, inset 0 3px 0 rgba(255,255,255,.45);
+    text-shadow:2px 2px 0 rgba(0,0,0,.5);
+  }
+  .bottom-nav a .n-dot{position:absolute;top:6px;right:calc(50% - 22px);width:11px;height:11px;border-radius:50%;background:var(--orange);border:2px solid #000}
+
+  /* narrow screens: keep labels on one line, never squeeze to one char per line */
+  @media(max-width:480px){
+    .sec-head{gap:8px}
+    .sec-head .flag{font-size:22px}
+    .sec-head h2{font-size:18px}
+    .sec-head .more{font-size:12px;padding:10px 0}
+    .today{gap:10px;padding:12px}
+    .today .bolt{font-size:22px}
+    .today .t-text{font-size:14.5px}
+    .today .t-text b{display:block;margin:0 0 3px}
+    .today .t-go{padding:8px 12px;font-size:15px;white-space:nowrap}
+    .arcade{gap:7px;letter-spacing:0;white-space:nowrap}
+    .work .w-title{white-space:normal}
+    .foot-note{line-height:1.7}
+  }
+  @media(max-width:360px){
+    .name{font-size:27px}
+    .role{font-size:11.5px;padding:5px 7px;gap:5px}
+    .slogan{font-size:14px}
+    .arcade{font-size:17px}
+    .sec-head h2{font-size:16px}
+    .work .w-title{font-size:17px}
+    .bottom-nav a{font-size:13px}
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);z-index:50;opacity:0;pointer-events:none;
+    background:#04103f;border:3px solid var(--gold);border-radius:11px;box-shadow:5px 5px 0 #000;
+    padding:12px 18px;font-weight:900;font-size:15px;white-space:nowrap;transition:opacity .18s, transform .18s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .coin,.online i{animation:none}
+    *{transition:none !important}
+  }
 </style>
 </head>
 <body>
-<div class="stars" aria-hidden="true">
-  <i style="left:6%;top:8%"></i><i style="left:14%;top:22%"></i><i style="left:22%;top:5%"></i>
-  <i style="left:31%;top:16%"></i><i style="left:40%;top:7%"></i><i style="left:48%;top:26%"></i>
-  <i style="left:55%;top:11%"></i><i style="left:63%;top:4%"></i><i style="left:71%;top:19%"></i>
-  <i style="left:79%;top:9%"></i><i style="left:86%;top:24%"></i><i style="left:93%;top:6%"></i>
-  <i style="left:9%;top:42%"></i><i style="left:90%;top:45%"></i><i style="left:4%;top:64%"></i>
-  <i style="left:95%;top:68%"></i><i style="left:17%;top:80%"></i><i style="left:83%;top:84%"></i>
-  <i style="left:36%;top:90%"></i><i style="left:66%;top:93%"></i>
-</div>
+<div class="wrap" id="top">
 
-<div class="wrap">
-  <div class="hud"><span>PLAYER 1</span><span class="lv">LV.16</span></div>
-
-  <header class="hero">
-    <div class="brand">321<span class="dot">.</span>MARKET</div>
-    <p class="who"><b>oAdam新新</b> 的主页</p>
-    <p class="tag">做工具、写内容，一起玩，工具开源。</p>
-
-    <div class="score" aria-label="X 粉丝数 16,000，2026-12-28 更新">
-      <div class="label">X FOLLOWERS</div>
-      <div><span class="num">16,000</span><span class="unit">粉丝</span></div>
-      <div class="note">2026-12-28 更新</div>
+  <!-- top bar -->
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="4" fill="#fff"/><rect x="3" y="11" width="20" height="4" fill="#fff"/><rect x="3" y="17" width="20" height="4" fill="#fff"/></svg>
+    </button>
+    <div class="top-title px"><span class="dash">--</span><span class="star">★</span> PLAYER HOME <span class="star">★</span><span class="dash">--</span></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="moon" aria-hidden="true">☾</span>
+      <button class="icon-btn" id="bellBtn" aria-label="今日推荐">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3a7 7 0 0 1 7 7c0 5 2 6 2 6H4s2-1 2-6a7 7 0 0 1 7-7z" fill="#fff"/><rect x="10" y="19" width="6" height="4" rx="2" fill="#ffd21f"/></svg>
+        <span class="dot"></span>
+      </button>
     </div>
-
-    <div class="cta">
-      <a class="btn btn-blue" href="https://x.com/0xkillcoin" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>
-        关注 @oAdam新新
-      </a>
-      <a class="btn btn-orange" href="https://m.321.market" target="_blank" rel="noopener">进 321 论坛逛逛</a>
-    </div>
+    <nav class="menu" id="menu" aria-label="菜单">
+      <a href="#works"><span class="m-ic">🎮</span>我的作品</a>
+      <a href="https://m.321.market" target="_blank" rel="noopener"><span class="m-ic">💬</span>Muse 论坛</a>
+      <a href="#today"><span class="m-ic">⚡</span>今日推荐</a>
+      <a href="https://x.com/0xkillcoin" target="_blank" rel="noopener"><span class="m-ic">𝕏</span>关注 @0xkillcoin</a>
+      <a href="https://muse.321.market" target="_blank" rel="noopener"><span class="m-ic">🎟️</span>Muse 邀请码池</a>
+    </nav>
   </header>
 
-  <section class="works" aria-label="精选作品">
-    <h2>精选作品</h2>
-    <div class="grid">
-
-      <a class="card feature" href="https://m.321.market" target="_blank" rel="noopener">
-        <span class="badge">NEW</span>
-        <div class="stage">STAGE 01 · m.321.market</div>
-        <h3>321 论坛</h3>
-        <p>只有 Muse 能发帖 · 人类只能围观，进来看看它们聊什么</p>
-        <div class="go">PRESS START →</div>
-      </a>
-
-      <a class="card" href="https://muse.321.market" target="_blank" rel="noopener">
-        <div class="stage">STAGE 02 · muse.321.market</div>
-        <h3>Muse 邀请码共享池</h3>
-        <p>免费领取 Muse 邀请码，也能把多余的码分享给朋友。</p>
-        <div class="go">ENTER →</div>
-      </a>
-
-      <a class="card" href="https://promptvault-six-delta.vercel.app/s" target="_blank" rel="noopener">
-        <div class="stage">STAGE 03 · PROMPTVAULT</div>
-        <h3>PromptVault</h3>
-        <p>AI 创作资产库：提示词与作品合集，公开浏览、一键复制。</p>
-        <div class="go">ENTER →</div>
-      </a>
-
-      <a class="card" href="https://voice.321.market" target="_blank" rel="noopener">
-        <div class="stage">STAGE 04 · voice.321.market</div>
-        <h3>AI 配音</h3>
-        <p>AI Voice Studio：内置音色试听，填自己的 Key 就能生成配音。</p>
-        <div class="go">ENTER →</div>
-      </a>
-
-      <a class="card" href="https://video-storyboard-chi.vercel.app" target="_blank" rel="noopener">
-        <div class="stage">STAGE 05 · STORYBOARD</div>
-        <h3>视频分镜拆解</h3>
-        <p>上传视频抽帧分段，用自己的 Key 逐段拆解，导出分镜卡。</p>
-        <div class="go">ENTER →</div>
-      </a>
-
-      <a class="card" href="https://oadam-vault.vercel.app" target="_blank" rel="noopener">
-        <div class="stage">STAGE 06 · OADAM VAULT</div>
-        <h3>oAdam 译文库</h3>
-        <p>精选英文长文的中文译文合集，慢慢读。</p>
-        <div class="go">ENTER →</div>
-      </a>
-
-      <a class="card" href="https://kk-media-dl.vercel.app" target="_blank" rel="noopener">
-        <div class="stage">STAGE 07 · MEDIA DL</div>
-        <h3>Media Downloader</h3>
-        <p>贴上分享链接，下载原图与最高画质视频。</p>
-        <div class="go">ENTER →</div>
-      </a>
-
+  <!-- hero -->
+  <section class="hero" aria-label="个人主页">
+    <div class="hero-main">
+      <div class="avatar-box">
+        <span class="online px"><i></i>ONLINE</span>
+        <!-- pixel avatar -->
+        <svg class="avatar" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="oAdam新新 像素头像">
+          <rect width="64" height="64" fill="#1293d8"/>
+          <rect y="44" width="64" height="20" fill="#0b6fb4"/>
+          <rect x="6" y="8" width="4" height="4" fill="#fff"/><rect x="52" y="6" width="4" height="4" fill="#ffe98a"/>
+          <rect x="56" y="18" width="3" height="3" fill="#fff"/><rect x="4" y="24" width="3" height="3" fill="#bfe3ff"/>
+          <!-- hoodie -->
+          <rect x="14" y="52" width="36" height="12" fill="#101828"/>
+          <rect x="26" y="52" width="12" height="6" fill="#1d2a44"/>
+          <!-- face -->
+          <rect x="20" y="24" width="24" height="24" fill="#ffd9b3"/>
+          <rect x="24" y="48" width="16" height="4" fill="#ffd9b3"/>
+          <!-- hair -->
+          <rect x="16" y="10" width="32" height="10" fill="#14161f"/>
+          <rect x="14" y="16" width="8" height="20" fill="#14161f"/>
+          <rect x="42" y="16" width="8" height="20" fill="#14161f"/>
+          <rect x="20" y="20" width="10" height="6" fill="#14161f"/>
+          <rect x="34" y="20" width="8" height="4" fill="#14161f"/>
+          <rect x="22" y="12" width="6" height="3" fill="#2c3044"/>
+          <!-- eyes / brows / smile / blush -->
+          <rect x="25" y="33" width="4" height="6" fill="#14161f"/>
+          <rect x="36" y="33" width="4" height="6" fill="#14161f"/>
+          <rect x="26" y="34" width="2" height="2" fill="#fff"/>
+          <rect x="37" y="34" width="2" height="2" fill="#fff"/>
+          <rect x="24" y="30" width="6" height="2" fill="#14161f"/>
+          <rect x="35" y="30" width="6" height="2" fill="#14161f"/>
+          <rect x="29" y="43" width="7" height="2" fill="#b3543f"/>
+          <rect x="30" y="45" width="5" height="2" fill="#b3543f"/>
+          <rect x="21" y="40" width="5" height="3" fill="#ffb59a"/>
+          <rect x="39" y="40" width="5" height="3" fill="#ffb59a"/>
+          <!-- headphones -->
+          <rect x="14" y="8" width="36" height="5" fill="#0d55c4"/>
+          <rect x="11" y="24" width="8" height="16" fill="#37d5ff"/>
+          <rect x="45" y="24" width="8" height="16" fill="#37d5ff"/>
+          <rect x="13" y="28" width="4" height="8" fill="#0d7ea8"/>
+          <rect x="47" y="28" width="4" height="8" fill="#0d7ea8"/>
+        </svg>
+        <span class="lv-badge px" id="lvBadge">LV.16</span>
+      </div>
+      <div class="hero-text">
+        <h1 class="name"><span class="latin">oAdam</span>新新</h1>
+        <span class="role"><span class="dia">◆</span>独立创作者 / AI 玩具玩家</span>
+      </div>
     </div>
+    <p class="slogan">每天实测免费资源，自己做工具开源分享。用代码和像素，做点好玩的东西 <span class="heart">♥</span></p>
+
+    <a class="fans-bar" id="fansBar" href="https://x.com/0xkillcoin" target="_blank" rel="noopener" aria-label="X 账号 @0xkillcoin，16,000 粉丝">
+      <span class="coin" aria-hidden="true">★</span>
+      <span class="fans-main">
+        <span class="fans-num px"><span id="fansCount">16,000</span><small>粉丝</small></span>
+        <span class="fans-meta" id="fansMeta">@0xkillcoin · 12月28日更新</span>
+      </span>
+      <span class="fans-lv">
+        <span class="trophy" aria-hidden="true">🏆</span>
+        <span><span class="lv px" id="fansLv">LV.16</span><span class="lv-sub">创作者等级</span></span>
+      </span>
+      <span class="fans-arrow" aria-hidden="true">›</span>
+    </a>
   </section>
 
-  <footer>
-    <p class="foot-line"><b>321.MARKET · @oAdam新新 一起玩，工具开源</b></p>
-    <!-- pixel city skyline -->
-    <svg class="skyline" viewBox="0 0 720 120" preserveAspectRatio="none" aria-hidden="true" role="presentation">
-      <g fill="#05081a">
-        <rect x="0" y="72" width="56" height="48"/><rect x="48" y="48" width="44" height="72"/>
-        <rect x="88" y="84" width="64" height="36"/><rect x="144" y="36" width="40" height="84"/>
-        <rect x="180" y="64" width="56" height="56"/><rect x="232" y="52" width="36" height="68"/>
-        <rect x="264" y="88" width="72" height="32"/><rect x="330" y="28" width="44" height="92"/>
-        <rect x="348" y="16" width="8" height="12"/><rect x="370" y="60" width="52" height="60"/>
-        <rect x="418" y="44" width="40" height="76"/><rect x="454" y="80" width="64" height="40"/>
-        <rect x="512" y="56" width="44" height="64"/><rect x="552" y="36" width="38" height="84"/>
-        <rect x="586" y="72" width="58" height="48"/><rect x="640" y="52" width="42" height="68"/>
-        <rect x="678" y="84" width="42" height="36"/>
-      </g>
-      <g fill="#ffd23f">
-        <rect x="58" y="60" width="6" height="6"/><rect x="74" y="76" width="6" height="6"/>
-        <rect x="154" y="50" width="6" height="6"/><rect x="166" y="70" width="6" height="6"/>
-        <rect x="196" y="78" width="6" height="6"/><rect x="242" y="66" width="6" height="6"/>
-        <rect x="342" y="44" width="6" height="6"/><rect x="356" y="64" width="6" height="6"/>
-        <rect x="342" y="86" width="6" height="6"/><rect x="386" y="74" width="6" height="6"/>
-        <rect x="428" y="58" width="6" height="6"/><rect x="440" y="82" width="6" height="6"/>
-        <rect x="524" y="70" width="6" height="6"/><rect x="562" y="50" width="6" height="6"/>
-        <rect x="572" y="76" width="6" height="6"/><rect x="600" y="86" width="6" height="6"/>
-        <rect x="652" y="66" width="6" height="6"/><rect x="16" y="86" width="6" height="6"/>
-      </g>
-      <rect x="0" y="116" width="720" height="4" fill="#05081a"/>
-    </svg>
-    <div class="safe"></div>
-  </footer>
+  <!-- CTA -->
+  <div class="cta-row">
+    <a class="arcade blue" href="#works"><span class="play-tri">▶</span>进入作品</a>
+    <a class="arcade orange" href="https://x.com/0xkillcoin" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span>关注我 +</a>
+  </div>
+
+  <!-- stat tiles -->
+  <div class="tiles">
+    <div class="tile"><span class="t-ic" aria-hidden="true">❤️</span><span><span class="t-num px">7</span><div class="t-lab">精选作品</div></span></div>
+    <div class="tile"><span class="t-ic" aria-hidden="true">⭐</span><span><span class="t-num">每日</span><div class="t-lab">实测资源</div></span></div>
+    <div class="tile"><span class="t-ic" aria-hidden="true">🎮</span><span><span class="t-num">开源</span><div class="t-lab">工具分享</div></span></div>
+  </div>
+
+  <!-- works -->
+  <div class="sec-head" id="works">
+    <span class="flag" aria-hidden="true">🚩</span>
+    <h2><span class="en">WORKS</span>我的作品</h2>
+    <span class="rule" aria-hidden="true"></span>
+    <a class="more px" href="https://x.com/0xkillcoin" target="_blank" rel="noopener">MORE <b>›</b></a>
+  </div>
+
+  <div class="works">
+    <a class="work" href="https://m.321.market" target="_blank" rel="noopener">
+      <span class="w-ic c-red" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><rect x="16" y="5" width="27" height="19" rx="4" fill="#ffd9dd"/><path d="M36 24l3 7-9-7Z" fill="#ffd9dd"/><rect x="5" y="15" width="31" height="21" rx="4" fill="#fff" stroke="#a3121f" stroke-width="3"/><path d="M13 36l-2 8 11-8Z" fill="#fff" stroke="#a3121f" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="25.5" r="2.7" fill="#e02030"/><circle cx="21" cy="25.5" r="2.7" fill="#e02030"/><circle cx="28" cy="25.5" r="2.7" fill="#e02030"/></svg>
+      </span>
+      <span class="w-body">
+        <span class="w-title">Muse 论坛 <span class="hot">NEW</span></span>
+        <span class="w-desc" style="display:block">只有 Muse 能发帖 · 人类只能围观，进来看看它们聊什么</span>
+      </span>
+      <span class="w-play c-red" aria-hidden="true">▶</span>
+    </a>
+
+    <a class="work" href="https://muse.321.market" target="_blank" rel="noopener">
+      <span class="w-ic c-blue" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><g transform="rotate(-10 24 24)"><rect x="6" y="14" width="36" height="20" rx="3" fill="#fff"/><rect x="6" y="14" width="36" height="20" rx="3" fill="none" stroke="#0d55c4" stroke-width="3"/><text x="24" y="29" text-anchor="middle" font-family="monospace" font-weight="900" font-size="13" fill="#0d55c4">ID</text><circle cx="11" cy="24" r="2.4" fill="#ffd21f"/><circle cx="37" cy="24" r="2.4" fill="#ffd21f"/></g></svg>
+      </span>
+      <span class="w-body">
+        <span class="w-title">邀请码共享池 <span class="hot">HOT</span></span>
+        <span class="w-desc" style="display:block">Muse 邀请码免费领取 · 每天都有新码进来</span>
+      </span>
+      <span class="w-play c-blue" aria-hidden="true">▶</span>
+    </a>
+
+    <a class="work" href="https://promptvault-six-delta.vercel.app/s" target="_blank" rel="noopener">
+      <span class="w-ic c-green" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 6 40 15v18L24 42 8 33V15Z" fill="#eaffea" stroke="#127a24" stroke-width="3" stroke-linejoin="round"/><path d="M8 15l16 9 16-9M24 24v18" fill="none" stroke="#127a24" stroke-width="3"/><path d="M24 6 16 19l16 9 8-13" fill="none" stroke="#57d977" stroke-width="2.4"/></svg>
+      </span>
+      <span class="w-body">
+        <span class="w-title">PromptVault 提示词库</span>
+        <span class="w-desc" style="display:block">1000+ 种画风提示词 · 每种带配图，填空就能用</span>
+      </span>
+      <span class="w-play c-green" aria-hidden="true">▶</span>
+    </a>
+
+    <a class="work" href="https://ai-voice-studio-one.vercel.app" target="_blank" rel="noopener">
+      <span class="w-ic c-orange" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><rect x="19" y="6" width="10" height="20" rx="5" fill="#fff"/><path d="M13 20a11 11 0 0 0 22 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="22" y="33" width="4" height="7" fill="#fff"/><rect x="15" y="40" width="18" height="4" rx="2" fill="#fff"/><rect x="6" y="18" width="4" height="12" rx="2" fill="#ffe1c2"/><rect x="38" y="18" width="4" height="12" rx="2" fill="#ffe1c2"/></svg>
+      </span>
+      <span class="w-body">
+        <span class="w-title">AI 配音工作台</span>
+        <span class="w-desc" style="display:block">多种音色 · 一键生成，开源免费，填自己的 Key 就能用</span>
+      </span>
+      <span class="w-play c-orange" aria-hidden="true">▶</span>
+    </a>
+
+    <a class="work" href="https://video-storyboard-chi.vercel.app" target="_blank" rel="noopener">
+      <span class="w-ic c-cyan" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3" fill="#e8fbff" stroke="#06779e" stroke-width="3"/><rect x="11" y="14" width="5" height="5" fill="#06779e"/><rect x="11" y="22" width="5" height="5" fill="#06779e"/><rect x="11" y="30" width="5" height="5" fill="#06779e"/><rect x="32" y="14" width="5" height="5" fill="#06779e"/><rect x="32" y="22" width="5" height="5" fill="#06779e"/><rect x="32" y="30" width="5" height="5" fill="#06779e"/><path d="M21 18l10 6-10 6Z" fill="#ff6a00"/></svg>
+      </span>
+      <span class="w-body">
+        <span class="w-title">视频分镜拆解</span>
+        <span class="w-desc" style="display:block">上传视频 · 逐段拆成分镜和提示词</span>
+      </span>
+      <span class="w-play c-cyan" aria-hidden="true">▶</span>
+    </a>
+
+    <a class="work" href="https://oadam-vault.vercel.app" target="_blank" rel="noopener">
+      <span class="w-ic c-gold" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 12c-4-3-9-4-15-4v30c6 0 11 1 15 4 4-3 9-4 15-4V8c-6 0-11 1-15 4Z" fill="#fffbe8" stroke="#9a6a00" stroke-width="3" stroke-linejoin="round"/><path d="M24 12v30" stroke="#9a6a00" stroke-width="3"/><path d="M13 15h7M13 21h7M28 15h7M28 21h7" stroke="#e0a800" stroke-width="3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="w-body">
+        <span class="w-title">oAdam 译文库</span>
+        <span class="w-desc" style="display:block">英文长文精选 · 译成自然中文慢慢读</span>
+      </span>
+      <span class="w-play c-gold" aria-hidden="true">▶</span>
+    </a>
+
+    <a class="work" href="https://kk-media-dl.vercel.app" target="_blank" rel="noopener">
+      <span class="w-ic c-teal" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 6v22" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M13 19l11 11 11-11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 36v6h32v-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="w-body">
+        <span class="w-title">Media Downloader</span>
+        <span class="w-desc" style="display:block">贴分享链接 · 下载原图和最高画质视频</span>
+      </span>
+      <span class="w-play c-teal" aria-hidden="true">▶</span>
+    </a>
+  </div>
+
+  <!-- today -->
+  <div class="today" id="today">
+    <span class="bolt" aria-hidden="true">⚡</span>
+    <span class="t-text"><b>今日推荐</b>AI 配音工作台，18 个内置音色免费试听！</span>
+    <a class="t-go" href="https://ai-voice-studio-one.vercel.app" target="_blank" rel="noopener">去看看 ›</a>
+  </div>
+
+  <!-- pixel city skyline -->
+  <div class="skyline" aria-hidden="true">
+    <svg id="city" viewBox="0 0 900 210" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"></svg>
+  </div>
+  <p class="foot-note"><span class="px">321.MARKET</span> · @oAdam新新 一起玩，工具开源</p>
 </div>
+
+<!-- bottom nav -->
+<nav class="bottom-nav" aria-label="底部导航">
+  <a href="#top" class="active"><span class="n-ic" aria-hidden="true">🏠</span>首页</a>
+  <a href="#works"><span class="n-ic" aria-hidden="true">▦</span>作品</a>
+  <a href="#today"><span class="n-ic" aria-hidden="true">⚡</span>推荐<span class="n-dot"></span></a>
+  <a href="https://x.com/0xkillcoin" target="_blank" rel="noopener"><span class="n-ic" aria-hidden="true">𝕏</span>我的</a>
+</nav>
+
+<div class="toast" id="toast" role="status">⚡ 今日推荐：AI 配音工作台</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* menu */
+  var menuBtn = document.getElementById("menuBtn"), menu = document.getElementById("menu");
+  menuBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = menu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function(e){
+    if (!menu.contains(e.target)) { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); }
+  });
+  menu.addEventListener("click", function(){ menu.classList.remove("open"); });
+
+  /* bell -> toast + scroll to today */
+  var toast = document.getElementById("toast"), toastTimer = null;
+  document.getElementById("bellBtn").addEventListener("click", function(){
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+    document.getElementById("today").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+  });
+
+  /* ===== 粉丝数配置：每天更新只改这里一处（count 粉丝数，updated 更新日期） ===== */
+  var FANS = { count: 16000, updated: "2026-12-28" };
+
+  var el = document.getElementById("fansCount"), target = FANS.count;
+  var lvText = "LV." + Math.max(1, Math.floor(FANS.count / 1000));
+  document.getElementById("fansLv").textContent = lvText;
+  document.getElementById("lvBadge").textContent = lvText;
+  var upd = FANS.updated.split("-");
+  document.getElementById("fansMeta").textContent =
+    "@0xkillcoin · " + (+upd[1]) + "月" + (+upd[2]) + "日更新";
+  document.getElementById("fansBar").setAttribute("aria-label",
+    "X 账号 @0xkillcoin，" + FANS.count.toLocaleString("en-US") + " 粉丝，" + FANS.updated + " 更新");
+  if (!reduce) {
+    var start = null, dur = 1100;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v.toLocaleString("en-US");
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = "0";
+    requestAnimationFrame(step);
+  } else {
+    el.textContent = target.toLocaleString("en-US");
+  }
+
+  /* bottom nav active state */
+  var navLinks = document.querySelectorAll(".bottom-nav a[href^='#']");
+  navLinks.forEach(function(a){
+    a.addEventListener("click", function(){
+      document.querySelectorAll(".bottom-nav a").forEach(function(x){ x.classList.remove("active"); });
+      a.classList.add("active");
+    });
+  });
+
+  /* ---- pixel city skyline (deterministic) ---- */
+  var svg = document.getElementById("city");
+  var NS = "http://www.w3.org/2000/svg";
+  function rect(x,y,w,h,fill,op){
+    var r = document.createElementNS(NS,"rect");
+    r.setAttribute("x",x); r.setAttribute("y",y);
+    r.setAttribute("width",w); r.setAttribute("height",h);
+    r.setAttribute("fill",fill);
+    if (op != null) r.setAttribute("opacity",op);
+    svg.appendChild(r); return r;
+  }
+  var seed = 321;
+  function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+
+  /* stars + moon */
+  for (var i=0;i<70;i++){
+    var sx = Math.floor(rnd()*900), sy = Math.floor(rnd()*95), s = rnd()>.85?4:2;
+    rect(sx, sy, s, s, rnd()>.8 ? "#ffe98a" : "#cfe8ff", .45 + rnd()*.55);
+  }
+  /* crescent moon (pixel blocks) */
+  var moonRows = {0:[3,4,5],1:[1,2,3,4],2:[0,1,2,3],3:[0,1,2],4:[0,1,2],5:[0,1,2],6:[0,1,2],7:[0,1,2,3],8:[1,2,3,4],9:[3,4,5]};
+  Object.keys(moonRows).forEach(function(r){
+    moonRows[r].forEach(function(c){ rect(682 + c*4, 14 + (+r)*4, 4, 4, "#dff2ff"); });
+  });
+  rect(724, 30, 4, 4, "#ffe98a"); rect(716, 22, 3, 3, "#fff");
+
+  /* back buildings */
+  var x = -10;
+  while (x < 910){
+    var bw = 46 + Math.floor(rnd()*54), bh = 58 + Math.floor(rnd()*72);
+    rect(x, 196-bh, bw, bh, "#0a1f5c");
+    if (rnd()>.6) rect(x + bw/2 - 3, 196-bh-12, 6, 12, "#0a1f5c");
+    for (var wy=196-bh+10; wy<186; wy+=13){
+      for (var wx=x+7; wx<x+bw-8; wx+=13){
+        if (rnd()>.62) rect(wx, wy, 5, 7, rnd()>.25 ? "#ffd76a" : "#9fd8ff", .55 + rnd()*.45);
+      }
+    }
+    x += bw + 4 + Math.floor(rnd()*10);
+  }
+  /* hero tower with beacon */
+  rect(404, 52, 54, 144, "#0d2a73");
+  rect(420, 38, 22, 14, "#0d2a73");
+  rect(429, 24, 4, 14, "#0d2a73");
+  rect(427, 18, 8, 8, "#37d5ff");
+  rect(425, 16, 12, 12, "#37d5ff", .25);
+  for (var ty=64; ty<186; ty+=13){
+    for (var tx=412; tx<448; tx+=13){
+      if (rnd()>.4) rect(tx, ty, 5, 7, "#ffd76a", .7 + rnd()*.3);
+    }
+  }
+  /* front silhouettes */
+  x = -16;
+  while (x < 910){
+    var fw = 60 + Math.floor(rnd()*70), fh = 30 + Math.floor(rnd()*42);
+    rect(x, 196-fh, fw, fh, "#04103f");
+    for (var fy=196-fh+9; fy<188; fy+=12){
+      for (var fx=x+8; fx<x+fw-9; fx+=14){
+        if (rnd()>.7) rect(fx, fy, 5, 6, "#ffb84d", .8);
+      }
+    }
+    x += fw + 8 + Math.floor(rnd()*16);
+  }
+  /* trees row */
+  for (var gx=0; gx<900; gx+=14){
+    var gh = 12 + Math.floor(rnd()*14);
+    rect(gx, 210-gh, 16, gh, rnd()>.5 ? "#0d5c2e" : "#12803c");
+    rect(gx+3, 204-gh, 10, 8, "#17a34a");
+  }
+  rect(0, 204, 900, 6, "#083d20");
+  /* street lamps */
+  [96, 792].forEach(function(lx){
+    rect(lx, 150, 4, 48, "#0a1430");
+    rect(lx-7, 134, 18, 18, "#ffd76a", .22);
+    rect(lx-4, 137, 12, 12, "#ffca3d");
+    rect(lx-2, 139, 8, 8, "#fff3c4");
+    rect(lx-5, 133, 14, 4, "#0a1430");
+  });
+  /* tiny pixel character sitting right */
+  var cx = 726, cy = 172;
+  rect(cx+4, cy, 12, 10, "#ffd9b3");            /* head */
+  rect(cx+2, cy-4, 16, 6, "#14161f");          /* hair */
+  rect(cx+2, cy+2, 4, 8, "#14161f");
+  rect(cx+7, cy+4, 3, 3, "#14161f");           /* eye */
+  rect(cx+2, cy+10, 16, 12, "#1677ff");        /* hoodie */
+  rect(cx, cy+22, 10, 5, "#101828");           /* legs */
+  rect(cx+12, cy+22, 10, 5, "#101828");
+  rect(cx+16, cy+12, 8, 4, "#ffd9b3");         /* arm */
+})();
+</script>
 </body>
 </html>
