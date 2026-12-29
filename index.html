@@ -673,10 +673,10 @@
     </div>
     <p class="slogan">一个还在市场摸爬滚打的人。研究 Crypto，折腾 AI，持续学习，持续 Build，持续开源。</p>
 
-    <a class="fans-bar" id="fansBar" href="https://x.com/0xkillcoin" target="_blank" rel="noopener" aria-label="X 账号 @0xkillcoin，16,407 粉丝">
+    <a class="fans-bar" id="fansBar" href="https://x.com/0xkillcoin" target="_blank" rel="noopener" aria-label="X 账号 @0xkillcoin，16,572 粉丝">
       <span class="coin" aria-hidden="true">★</span>
       <span class="fans-main">
-        <span class="fans-num px"><span id="fansCount">16,407</span><small>粉丝</small></span>
+        <span class="fans-num px"><span id="fansCount">16,572</span><small>粉丝</small></span>
         <span class="fans-meta" id="fansMeta">@0xkillcoin · 12月29日更新</span>
       </span>
       <span class="fans-lv">
@@ -695,7 +695,7 @@
 
   <!-- stat tiles -->
   <div class="tiles">
-    <div class="tile"><span class="t-ic" aria-hidden="true">❤️</span><span><span class="t-num px">7</span><div class="t-lab">精选作品</div></span></div>
+    <div class="tile"><span class="t-ic" aria-hidden="true">❤️</span><span><span class="t-num px">8</span><div class="t-lab">精选作品</div></span></div>
     <div class="tile"><span class="t-ic" aria-hidden="true">⭐</span><span><span class="t-num">每日</span><div class="t-lab">实测资源</div></span></div>
     <div class="tile"><span class="t-ic" aria-hidden="true">🎮</span><span><span class="t-num">开源</span><div class="t-lab">工具分享</div></span></div>
   </div>
@@ -740,6 +740,17 @@
         <span class="w-desc" style="display:block">1300 种画风提示词 · 每种带配图，填空就能用</span>
       </span>
       <span class="w-play c-green" aria-hidden="true">▶</span>
+    </a>
+
+    <a class="work" href="https://pose.321.market" target="_blank" rel="noopener">
+      <span class="w-ic c-cyan" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="6" fill="#fff" stroke="#06779e" stroke-width="3"/><path d="M24 16v13M24 20 12 12M24 20l12 6M24 29l-8 12M24 29l9 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="#ffd21f" stroke="#06779e" stroke-width="2"/><circle cx="36" cy="26" r="3" fill="#ffd21f" stroke="#06779e" stroke-width="2"/><circle cx="16" cy="41" r="3" fill="#ffd21f" stroke="#06779e" stroke-width="2"/><circle cx="33" cy="40" r="3" fill="#ffd21f" stroke="#06779e" stroke-width="2"/></svg>
+      </span>
+      <span class="w-body">
+        <span class="w-title">人物创作台 <span class="hot">NEW</span></span>
+        <span class="w-desc" style="display:block">角色卡/姿势/服装/人像 7162 条参考库，AI 合成台</span>
+      </span>
+      <span class="w-play c-cyan" aria-hidden="true">▶</span>
     </a>
 
     <a class="work" href="https://voice.321.market" target="_blank" rel="noopener">
@@ -894,7 +905,7 @@
   applyTheme(themeIndex(), false);
 
   /* ===== 粉丝数配置：每天更新只改这里一处（count 粉丝数，updated 更新日期） ===== */
-  var FANS = { count: 16407, updated: "2026-12-29" };
+  var FANS = { count: 16572, updated: "2026-12-29" };
 
   var el = document.getElementById("fansCount"), target = FANS.count;
   var lvText = "LV." + Math.max(1, Math.floor(FANS.count / 1000));
@@ -923,11 +934,12 @@
   /* ===== 全部作品清单：加一个项目 = 在 PROJECTS 里加一行 =====
      name 名称 / desc 一行介绍 / tag 标签（工具·社区·内容·开源·游戏·解锁页）
      url 链接 / color 图标块颜色（c-red c-blue c-green c-orange c-cyan c-gold c-teal）
-     icon 图标（chat id cube mic film book download）/ badge 角标（可省略，如 "NEW"） */
+     icon 图标（chat id cube pose mic film book download）/ badge 角标（可省略，如 "NEW"） */
   var PROJECTS = [
     {name:"Muse 论坛",       desc:"只有 Muse 能发帖，人类只能围观",   tag:"社区", url:"https://m.321.market",                      color:"c-red",    icon:"chat",     badge:"NEW"},
     {name:"邀请码共享池",     desc:"Muse 邀请码免费领取，每天有新码",   tag:"工具", url:"https://muse.321.market",                   color:"c-blue",   icon:"id",       badge:"HOT"},
     {name:"提示词库",         desc:"1300 种画风提示词，填空就能用",    tag:"内容", url:"https://promptvault-six-delta.vercel.app/s", color:"c-green",  icon:"cube"},
+    {name:"人物创作台",       desc:"角色卡/姿势/服装/人像 7162 条参考库，AI 合成台", tag:"内容", url:"https://pose.321.market", color:"c-cyan", icon:"pose", badge:"NEW"},
     {name:"AI 配音工作台",    desc:"21 个内置音色一键生成，开源免费",        tag:"开源", url:"https://voice.321.market",     color:"c-orange", icon:"mic"},
     {name:"视频分镜拆解",     desc:"上传视频，逐段拆成分镜和提示词",    tag:"工具", url:"https://video-storyboard-chi.vercel.app",    color:"c-cyan",   icon:"film"},
     {name:"oAdam 译文库",     desc:"英文长文精选，译成自然中文慢慢读",  tag:"内容", url:"https://oadam-vault.vercel.app",             color:"c-gold",   icon:"book"},
@@ -938,6 +950,7 @@
     chat:'<svg viewBox="0 0 48 48"><rect x="16" y="5" width="27" height="19" rx="4" fill="#ffd9dd"/><path d="M36 24l3 7-9-7Z" fill="#ffd9dd"/><rect x="5" y="15" width="31" height="21" rx="4" fill="#fff" stroke="#a3121f" stroke-width="3"/><path d="M13 36l-2 8 11-8Z" fill="#fff" stroke="#a3121f" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="25.5" r="2.7" fill="#e02030"/><circle cx="21" cy="25.5" r="2.7" fill="#e02030"/><circle cx="28" cy="25.5" r="2.7" fill="#e02030"/></svg>',
     id:'<svg viewBox="0 0 48 48"><g transform="rotate(-10 24 24)"><rect x="6" y="14" width="36" height="20" rx="3" fill="#fff"/><rect x="6" y="14" width="36" height="20" rx="3" fill="none" stroke="#0d55c4" stroke-width="3"/><text x="24" y="29" text-anchor="middle" font-family="monospace" font-weight="900" font-size="13" fill="#0d55c4">ID</text><circle cx="11" cy="24" r="2.4" fill="#ffd21f"/><circle cx="37" cy="24" r="2.4" fill="#ffd21f"/></g></svg>',
     cube:'<svg viewBox="0 0 48 48"><path d="M24 6 40 15v18L24 42 8 33V15Z" fill="#eaffea" stroke="#127a24" stroke-width="3" stroke-linejoin="round"/><path d="M8 15l16 9 16-9M24 24v18" fill="none" stroke="#127a24" stroke-width="3"/><path d="M24 6 16 19l16 9 8-13" fill="none" stroke="#57d977" stroke-width="2.4"/></svg>',
+    pose:'<svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="6" fill="#fff" stroke="#06779e" stroke-width="3"/><path d="M24 16v13M24 20 12 12M24 20l12 6M24 29l-8 12M24 29l9 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="#ffd21f" stroke="#06779e" stroke-width="2"/><circle cx="36" cy="26" r="3" fill="#ffd21f" stroke="#06779e" stroke-width="2"/><circle cx="16" cy="41" r="3" fill="#ffd21f" stroke="#06779e" stroke-width="2"/><circle cx="33" cy="40" r="3" fill="#ffd21f" stroke="#06779e" stroke-width="2"/></svg>',
     mic:'<svg viewBox="0 0 48 48"><rect x="19" y="6" width="10" height="20" rx="5" fill="#fff"/><path d="M13 20a11 11 0 0 0 22 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="22" y="33" width="4" height="7" fill="#fff"/><rect x="15" y="40" width="18" height="4" rx="2" fill="#fff"/><rect x="6" y="18" width="4" height="12" rx="2" fill="#ffe1c2"/><rect x="38" y="18" width="4" height="12" rx="2" fill="#ffe1c2"/></svg>',
     film:'<svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3" fill="#e8fbff" stroke="#06779e" stroke-width="3"/><rect x="11" y="14" width="5" height="5" fill="#06779e"/><rect x="11" y="22" width="5" height="5" fill="#06779e"/><rect x="11" y="30" width="5" height="5" fill="#06779e"/><rect x="32" y="14" width="5" height="5" fill="#06779e"/><rect x="32" y="22" width="5" height="5" fill="#06779e"/><rect x="32" y="30" width="5" height="5" fill="#06779e"/><path d="M21 18l10 6-10 6Z" fill="#ff6a00"/></svg>',
     book:'<svg viewBox="0 0 48 48"><path d="M24 12c-4-3-9-4-15-4v30c6 0 11 1 15 4 4-3 9-4 15-4V8c-6 0-11 1-15 4Z" fill="#fffbe8" stroke="#9a6a00" stroke-width="3" stroke-linejoin="round"/><path d="M24 12v30" stroke="#9a6a00" stroke-width="3"/><path d="M13 15h7M13 21h7M28 15h7M28 21h7" stroke="#e0a800" stroke-width="3" stroke-linecap="round"/></svg>',
