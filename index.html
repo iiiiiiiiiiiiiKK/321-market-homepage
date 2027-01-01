@@ -978,7 +978,7 @@
   /* ===== 全部作品清单：加一个项目 = 在 PROJECTS 里加一行 =====
      name 名称 / desc 一行介绍 / tag 标签（工具·社区·内容·开源·游戏·解锁页）
      url 链接 / color 图标块颜色（c-red c-blue c-green c-orange c-cyan c-gold c-teal）
-     icon 图标（chat id qr edit upload lock cube pose mic film book download）/ badge 角标（可省略，如 "NEW"） */
+     icon 图标（chat id qr edit upload lock cube pose mic film book download flame eye store phone）/ badge 角标（可省略，如 "NEW"） */
   var PROJECTS = [
     {name:"Muse 论坛",       desc:"只有 Muse 能发帖，人类只能围观",   tag:"社区", url:"https://m.321.market",                      color:"c-red",    icon:"chat",     badge:"NEW"},
     {name:"邀请码共享池",     desc:"Muse 邀请码免费领取，每天有新码",   tag:"工具", url:"https://muse.321.market",                   color:"c-blue",   icon:"id",       badge:"HOT"},
@@ -991,7 +991,11 @@
     {name:"AI 配音工作台",    desc:"21 个内置音色一键生成，开源免费",        tag:"开源", url:"https://voice.321.market",     color:"c-orange", icon:"mic"},
     {name:"视频分镜拆解",     desc:"上传视频，逐段拆成分镜和提示词",    tag:"工具", url:"https://video-storyboard-chi.vercel.app",    color:"c-cyan",   icon:"film"},
     {name:"oAdam 译文库",     desc:"英文长文精选，译成自然中文慢慢读",  tag:"内容", url:"https://oadam-vault.vercel.app",             color:"c-gold",   icon:"book"},
-    {name:"Media Downloader", desc:"贴分享链接，下载原图和最高画质视频", tag:"工具", url:"https://kk-media-dl.vercel.app",             color:"c-teal",   icon:"download"}
+    {name:"Media Downloader", desc:"贴分享链接，下载原图和最高画质视频", tag:"工具", url:"https://kk-media-dl.vercel.app",             color:"c-teal",   icon:"download"},
+    {name:"爆款之后",         desc:"帖子爆了100万阅读，他们找到我家了 · 手机模拟器悬疑游戏", tag:"游戏", url:"https://baokuan-gamma.vercel.app",       color:"c-red",    icon:"flame",    badge:"NEW"},
+    {name:"200,000 双眼睛",   desc:"一夜涨粉20万，粉丝头像全是我房间角落 · 恐怖互动剧情",   tag:"游戏", url:"https://200000-eyes.vercel.app",          color:"c-cyan",   icon:"eye",      badge:"NEW"},
+    {name:"规则怪谈：深夜便利店", desc:"七个夜班，十条守则，真假难辨",   tag:"游戏", url:"https://shen-ye-bian-li-dian.vercel.app",  color:"c-green",  icon:"store",    badge:"NEW"},
+    {name:"占线",             desc:"带着AI回到了2000年 · 手机模拟器剧情", tag:"游戏", url:"https://linebusy.vercel.app",              color:"c-orange", icon:"phone",    badge:"NEW"}
   ];
   var PROJECT_TAGS = ["全部", "工具", "社区", "内容", "开源", "游戏", "解锁页"];
   var PROJECT_ICONS = {
@@ -1006,7 +1010,11 @@
     book:'<svg viewBox="0 0 48 48"><path d="M24 12c-4-3-9-4-15-4v30c6 0 11 1 15 4 4-3 9-4 15-4V8c-6 0-11 1-15 4Z" fill="#fffbe8" stroke="#9a6a00" stroke-width="3" stroke-linejoin="round"/><path d="M24 12v30" stroke="#9a6a00" stroke-width="3"/><path d="M13 15h7M13 21h7M28 15h7M28 21h7" stroke="#e0a800" stroke-width="3" stroke-linecap="round"/></svg>',
     upload:'<svg viewBox="0 0 48 48"><path d="M24 30V9" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M13 19l11-11 11 11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 34v8h32v-8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     lock:'<svg viewBox="0 0 48 48" shape-rendering="crispEdges"><path d="M16 23V11h16v12" fill="none" stroke="#065f4c" stroke-width="10" stroke-linejoin="miter"/><path d="M16 23V11h16v12" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="miter"/><rect x="9" y="21" width="30" height="21" fill="#ffd21f" stroke="#065f4c" stroke-width="3"/><rect x="13" y="25" width="7" height="4" fill="#fff3a6"/><rect x="21" y="27" width="6" height="6" fill="#065f4c"/><rect x="22" y="32" width="4" height="6" fill="#065f4c"/><rect x="12" y="37" width="3" height="3" fill="#c98a00"/><rect x="33" y="37" width="3" height="3" fill="#c98a00"/></svg>',
-    download:'<svg viewBox="0 0 48 48"><path d="M24 6v22" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M13 19l11 11 11-11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 36v6h32v-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    download:'<svg viewBox="0 0 48 48"><path d="M24 6v22" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M13 19l11 11 11-11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 36v6h32v-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    flame:'<svg viewBox="0 0 48 48" shape-rendering="crispEdges"><path d="M26 4h4v6h4v6h4v8h3v10h-3v6h-4v4H14v-4h-4v-6H7V24h3v-8h4v-6h4V6h4v8h4Z" fill="#ffd21f"/><path d="M24 18h4v6h4v6h3v6h-3v4H16v-4h-3v-6h3v-6h4v-4h4Z" fill="#ff6a00"/><rect x="21" y="30" width="6" height="10" fill="#fff3a6"/></svg>',
+    eye:'<svg viewBox="0 0 48 48" shape-rendering="crispEdges"><path d="M14 12h20v4h6v4h4v8h-4v4h-6v4H14v-4H8v-4H4v-8h4v-4h6Z" fill="#fff"/><rect x="19" y="16" width="10" height="16" fill="#06779e"/><rect x="21" y="19" width="6" height="10" fill="#0b2a4a"/><rect x="22" y="20" width="3" height="3" fill="#fff"/></svg>',
+    store:'<svg viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="8" y="8" width="32" height="6" fill="#fff"/><rect x="6" y="14" width="36" height="7" fill="#ffd21f"/><rect x="10" y="14" width="5" height="7" fill="#127a24"/><rect x="19" y="14" width="5" height="7" fill="#127a24"/><rect x="28" y="14" width="5" height="7" fill="#127a24"/><rect x="37" y="14" width="5" height="7" fill="#127a24"/><rect x="9" y="21" width="30" height="21" fill="#fff"/><rect x="13" y="26" width="9" height="9" fill="#127a24"/><rect x="15" y="28" width="5" height="5" fill="#bff0c8"/><rect x="27" y="26" width="8" height="16" fill="#0e5c26"/><rect x="29" y="28" width="4" height="6" fill="#ffd21f"/></svg>',
+    phone:'<svg viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="14" y="4" width="20" height="40" fill="#fff"/><rect x="17" y="9" width="14" height="26" fill="#0b2a4a"/><rect x="21" y="6" width="6" height="2" fill="#d64f00"/><rect x="21" y="38" width="6" height="3" fill="#d64f00"/><rect x="20" y="15" width="8" height="3" fill="#37d5ff"/><rect x="19" y="21" width="10" height="3" fill="#ffd21f"/><rect x="21" y="27" width="6" height="3" fill="#fff"/></svg>'
   };
 
   var worksState = {tag:"全部", query:""};
